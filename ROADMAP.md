@@ -59,7 +59,8 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 24 | SEO + GEO pass      | 7     | done        |
 | 25 | Website analytics   | 7     | done        |
 | 26 | Usage stats page    | 7     | not started |
-| 27 | Landing visual pass | 7     | in review   |
+| 27 | Landing visual pass | 7     | done        |
+| 28 | Ivy, website + app  | 7     | in review   |
 
 ## Phase 1: Poll lifecycle (foundations)
 
@@ -1265,7 +1266,8 @@ check whether the Firestore rules need a change and say so loudly.
 
 ### 27. Landing visual pass, "AbramsX treatment" (added 17 Nov 2026 on Adam's request)
 
-Status: in review (17 Nov 2026). Adam: give the website the AbramsX
+Status: done (17 Nov 2026, PR #17, e5a7027; the sprigs and vines were
+later replaced by ivy in feature 28). Adam: give the website the AbramsX
 treatment (the codelabs.rocks name for "2026 standards, keep the
 identity, add fairy dust", 30 Oct 2026) and make it storybook, fairy
 tale, full of board-game imagination: "It needs to POP!" Built on the
@@ -1297,6 +1299,43 @@ numerals, under the FAQ meeple, as dark foliage in the night sky and
 as a flowering branch above the footer; switching language regrows
 the page from the toggle (cross-document view transition plus a hero
 sprout, regrow flag in sessionStorage).
+
+### 28. Ivy on the website and the app (added 1 Dec 2026 on Adam's request)
+
+Status: in review (1 Dec 2026). Adam: the branches "must be much more
+diverse and they need to entangle elements that they're attached to
+more, like poison ivy vines ... make it into ivy", and "the same style
+should be applied to the app itself, not only the website".
+
+Ivy is generated, not hand drawn: scripts/generate-ivy.mjs draws
+English ivy leaves (five and three lobed, heart shaped young leaves)
+and poison ivy trefoils in the sage ramp on woody vines with tendrils,
+deterministically, into SVG symbols: three corner wraps, a runner, a
+ring for the hero portal, a sprout and two dark silhouettes. Outputs:
+the defs block at the end of landing/index.html and
+src/ivy/ivy.generated.js; CI fails when they are stale. Corner pieces
+sit on an element's rounded corner and follow and cross its border;
+on the landing a wrapped card sits one layer below its neighbours, so
+its vine slips behind them (visible through the translucent cards).
+
+Website: ivy replaces every sprig, vine, branch and night foliage
+(hero ring, headline sprout, How it works track, screenshot cards,
+bento tiles, support corners, FAQ meeple, guide cards, night
+silhouettes, footer); button hover and green label leaves are ivy.
+
+App (src/ivy/Ivy.jsx, src/index.css "Storybook layer"): paper
+background, frosted header with an ivy edge below the logo, ivy corner
+wraps on the create card, your polls, the poll title card, the
+"playing on" banner and the privacy page (pushed slightly outward so
+leaves never cover text or inputs; pointer-events none), ivy above the
+footer, carved wood primary buttons with ivy growing on hover (the
+header sign-in button gets the texture only: its ::after is the 44 px
+tap area), and the language toggle regrows the page through a
+same-document view transition. Lessons: Mepple in sage-700 vanishes in
+front of same-coloured leaves, so ivy stays clear of the logo; wood
+grain needs stitchTiles or wide buttons show seams. The browser suites
+still hard-code September/October 2026 poll dates; they pass because
+start dates may lie in the past, but update them when that changes.
 
 ## Rejected features (do not build unless Adam changes his mind)
 
@@ -1638,3 +1677,6 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
   feature 26 (usage stats page) noted for later.
 - 17 Nov 2026: feature 25 done; feature 27 (landing visual pass,
   "AbramsX treatment") in review.
+- 1 Dec 2026: feature 27 marked done (live since 17 Nov); feature 28
+  (generated ivy on the website and the storybook layer in the app)
+  in review.

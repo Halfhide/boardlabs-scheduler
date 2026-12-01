@@ -243,3 +243,90 @@ h1, h2, h3, h4, h5, h6 {
     transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
   }
 }
+
+/* Storybook layer (feature 28, Adam 1 Dec 2026: "the same style should be
+   applied to the app itself"): paper, carved wood buttons with ivy that
+   grows on hover, generated ivy on the main cards (src/ivy) and a page
+   that regrows when the language changes. Shared look with the landing. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60vmax 42vmax at 95% -10%, rgb(243 221 171 / 0.6), transparent 70%),
+    radial-gradient(55vmax 50vmax at -15% 35%, rgb(225 238 204 / 0.7), transparent 70%),
+    radial-gradient(45vmax 40vmax at 105% 95%, rgb(250 238 211 / 0.7), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .16 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  /* Carved wood: grain and a carved edge. Utilities (focus rings,
+     colours) still win because this sits in the components layer. */
+  .wood {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.1)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.3' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .08 0 0 0 0 .02 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-size: auto, 240px 48px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 5px 14px rgb(140 73 26 / 0.22);
+  }
+  .wood-light {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(0 0 0 / 0.04)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.3' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .7 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-size: auto, 240px 48px;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(0 0 0 / 0.12), 0 6px 16px rgb(0 0 0 / 0.18);
+  }
+  /* Ivy grows from opposite corners on hover and keyboard focus */
+  .btn-wood {
+    position: relative; isolation: isolate;
+    --leaves-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M33 27C26 22 18 18 12 11S6 4 3 2' fill='none' stroke='%235e5644' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(24 20) rotate(-55) scale(0.42) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%2356633f'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23e1eecc' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(13 12) rotate(-105) scale(0.33) translate(-20 -40)'%3E%3Cpath d='M20 36C10 34 4 26 6 18 8 10 16 5 20 1 24 5 32 10 34 18 36 26 30 34 20 36Z' fill='%238fa073'/%3E%3Cpath d='M20 35V5' fill='none' stroke='%23e1eecc' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(7 6) rotate(-150) scale(0.26) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%238fa073'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23e1eecc' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    --leaves-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cg transform='rotate(180 17 14)'%3E%3Cpath d='M33 27C26 22 18 18 12 11S6 4 3 2' fill='none' stroke='%235e5644' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(24 20) rotate(-55) scale(0.42) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%2356633f'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23e1eecc' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(13 12) rotate(-105) scale(0.33) translate(-20 -40)'%3E%3Cpath d='M20 36C10 34 4 26 6 18 8 10 16 5 20 1 24 5 32 10 34 18 36 26 30 34 20 36Z' fill='%238fa073'/%3E%3Cpath d='M20 35V5' fill='none' stroke='%23e1eecc' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(7 6) rotate(-150) scale(0.26) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%238fa073'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23e1eecc' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .btn-wood.wood-light {
+    --leaves-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M33 27C26 22 18 18 12 11S6 4 3 2' fill='none' stroke='%23aebf92' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(24 20) rotate(-55) scale(0.42) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23ccdbb2'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(13 12) rotate(-105) scale(0.33) translate(-20 -40)'%3E%3Cpath d='M20 36C10 34 4 26 6 18 8 10 16 5 20 1 24 5 32 10 34 18 36 26 30 34 20 36Z' fill='%23e1eecc'/%3E%3Cpath d='M20 35V5' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(7 6) rotate(-150) scale(0.26) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23e1eecc'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    --leaves-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cg transform='rotate(180 17 14)'%3E%3Cpath d='M33 27C26 22 18 18 12 11S6 4 3 2' fill='none' stroke='%23aebf92' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(24 20) rotate(-55) scale(0.42) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23ccdbb2'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(13 12) rotate(-105) scale(0.33) translate(-20 -40)'%3E%3Cpath d='M20 36C10 34 4 26 6 18 8 10 16 5 20 1 24 5 32 10 34 18 36 26 30 34 20 36Z' fill='%23e1eecc'/%3E%3Cpath d='M20 35V5' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(7 6) rotate(-150) scale(0.26) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23e1eecc'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .btn-wood::before, .btn-wood::after {
+    content: ""; position: absolute; z-index: 2; width: 36px; height: 30px; pointer-events: none;
+    background: var(--leaves-tl) center / contain no-repeat;
+    scale: 0; opacity: 0; transition: scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+  }
+  .btn-wood::before { left: -16px; top: -19px; transform-origin: 100% 100%; }
+  .btn-wood::after { right: -16px; bottom: -19px; transform-origin: 0 0; background-image: var(--leaves-br); transition-delay: 0.1s; }
+  .btn-wood:not(:disabled):hover::before, .btn-wood:not(:disabled):hover::after,
+  .btn-wood:focus-visible::before, .btn-wood:focus-visible::after { scale: 1; opacity: 1; }
+}
+
+/* Generated ivy (src/ivy): corner pieces sit on an element's corner,
+   pushed slightly outward so leaves never cover text or inputs, and
+   grow outward from their anchor when they appear */
+@layer components {
+  .ivy { position: absolute; z-index: 5; pointer-events: none; overflow: visible; }
+}
+.ivy-tl { translate: -18px -12px; }
+.ivy-tr { translate: 18px -12px; }
+.ivy-bl { translate: -18px 12px; }
+.ivy-br { translate: 18px 12px; }
+.ivy-corner { animation: ivy-grow 2.2s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes ivy-grow {
+  from { clip-path: circle(0 at var(--gx) var(--gy)); }
+  to { clip-path: circle(150% at var(--gx) var(--gy)); }
+}
+.ivy-runner { animation: ivy-runner-grow 2.4s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes ivy-runner-grow {
+  from { clip-path: circle(0 at 50% 50%); }
+  to { clip-path: circle(150% at 50% 50%); }
+}
+@media (max-width: 640px) {
+  .ivy-corner { scale: 0.62; transform-origin: var(--gx) var(--gy); }
+}
+
+/* Switching language regrows the page from the toggle (same-document
+   view transition, see LanguageToggle in App.jsx) */
+::view-transition-old(root) { animation: mt-wilt 0.7s ease-out both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: mt-regrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; mix-blend-mode: normal; }
+@keyframes mt-wilt { to { filter: blur(3px) saturate(0.6) brightness(1.04); } }
+@keyframes mt-regrow {
+  from { clip-path: circle(0% at var(--vt-x, 85%) var(--vt-y, 4%)); }
+  to { clip-path: circle(150% at var(--vt-x, 85%) var(--vt-y, 4%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ivy-corner, .ivy-runner { animation: none; }
+  .btn-wood::before, .btn-wood::after { transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

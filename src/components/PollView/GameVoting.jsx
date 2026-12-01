@@ -188,7 +188,7 @@ function GameVoting({ games, voterId, voterName, voterUid, isCreator, closed, on
           <button
             type="submit"
             disabled={busy || !title.trim()}
-            className="px-4 py-2 bg-terra text-ground text-sm font-medium rounded-full hover:bg-terra-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="btn-wood wood px-4 py-2 bg-terra text-ground text-sm font-medium rounded-full hover:bg-terra-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {t('suggestButton')}
           </button>
