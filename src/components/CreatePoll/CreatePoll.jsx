@@ -313,7 +313,7 @@ function CreatePoll() {
         <button
           type="submit"
           disabled={loading || transferStarted}
-          className="btn-wood wood w-full bg-terra text-ground font-medium py-3 px-4 rounded-full hover:bg-terra-600 focus:outline-none focus:ring-2 focus:ring-terra focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="btn-wood carved w-full bg-terra-700 text-ground font-medium py-3 px-4 rounded-full hover:bg-terra-800 focus:outline-none focus:ring-2 focus:ring-terra focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {loading ? t('creatingPoll') : t('createPoll')}
         </button>

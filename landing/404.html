@@ -254,9 +254,9 @@
       }
     }
 
-    /* Buttons are carved wood (Adam, 17 Nov 2026: "wooden, not glassy"):
-       a fine grain and a carved edge; on hover two sprigs of leaves grow
-       from opposite corners */
+    /* Buttons have a carved finish (soft top light, carved edge; no wood
+       grain, Adam 1 Dec 2026); on hover ivy grows from opposite corners.
+       The app's src/index.css .carved matches this exactly */
     .btn {
       position: relative; isolation: isolate;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -276,8 +276,7 @@
     .btn:hover::before, .btn:hover::after, .btn:focus-visible::before, .btn:focus-visible::after { scale: 1; opacity: 1; }
     .btn-primary {
       color: var(--ground); background-color: var(--terra-700);
-      background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.1)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.3' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .08 0 0 0 0 .02 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
-      background-size: auto, 240px 48px;
+      background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(0 0 0 / 0.1));
       box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 5px 14px rgb(140 73 26 / 0.26);
     }
     .btn-primary:hover { background-color: var(--terra-800); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -2px 0 rgb(0 0 0 / 0.22), 0 8px 20px rgb(140 73 26 / 0.3); }
@@ -285,8 +284,7 @@
     .btn-ghost:hover { background: rgb(198 113 57 / 0.08); }
     .btn-cream {
       color: var(--sage-900); background-color: var(--ground);
-      background-image: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(0 0 0 / 0.04)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.3' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .7 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
-      background-size: auto, 240px 48px;
+      background-image: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(0 0 0 / 0.04));
       box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(0 0 0 / 0.12), 0 8px 22px rgb(0 0 0 / 0.25);
       --leaves-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cpath d='M33 27C26 22 18 18 12 11S6 4 3 2' fill='none' stroke='%23aebf92' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(24 20) rotate(-55) scale(0.42) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23ccdbb2'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(13 12) rotate(-105) scale(0.33) translate(-20 -40)'%3E%3Cpath d='M20 36C10 34 4 26 6 18 8 10 16 5 20 1 24 5 32 10 34 18 36 26 30 34 20 36Z' fill='%23e1eecc'/%3E%3Cpath d='M20 35V5' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(7 6) rotate(-150) scale(0.26) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23e1eecc'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
       --leaves-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 28'%3E%3Cg transform='rotate(180 17 14)'%3E%3Cpath d='M33 27C26 22 18 18 12 11S6 4 3 2' fill='none' stroke='%23aebf92' stroke-width='1.5' stroke-linecap='round'/%3E%3Cg transform='translate(24 20) rotate(-55) scale(0.42) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23ccdbb2'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(13 12) rotate(-105) scale(0.33) translate(-20 -40)'%3E%3Cpath d='M20 36C10 34 4 26 6 18 8 10 16 5 20 1 24 5 32 10 34 18 36 26 30 34 20 36Z' fill='%23e1eecc'/%3E%3Cpath d='M20 35V5' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3Cg transform='translate(7 6) rotate(-150) scale(0.26) translate(-20 -40)'%3E%3Cpath d='M20 34C17 37 12 37 8 34L2 30C6 27 9 25 10 23L4 15C10 15 14 16 16 17L20 3 24 17C26 16 30 15 36 15L30 23C31 25 34 27 38 30L32 34C28 37 23 37 20 34Z' fill='%23e1eecc'/%3E%3Cpath d='M20 34V7M20 30 7 17M20 30 33 17' fill='none' stroke='%23f9f4ed' stroke-opacity='.6' stroke-width='1.2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");

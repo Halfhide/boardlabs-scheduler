@@ -191,7 +191,7 @@ function SignInModal({ onClose }) {
               <button
                 type="submit"
                 disabled={busy || !email.trim()}
-                className="btn-wood wood w-full px-4 py-2.5 bg-terra text-ground rounded-full hover:bg-terra-600 font-medium disabled:opacity-50 transition-colors"
+                className="btn-wood carved w-full px-4 py-2.5 bg-terra-700 text-ground rounded-full hover:bg-terra-800 font-medium disabled:opacity-50 transition-colors"
               >
                 {busy
                   ? needEmail
@@ -244,7 +244,7 @@ function AccountMenu() {
         <button
           disabled={transferStarted}
           onClick={() => setModalOpen(true)}
-          className="wood relative px-3 py-1.5 text-sm font-semibold bg-terra text-ground rounded-full hover:bg-terra-600 transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5"
+          className="carved relative px-3 py-1.5 text-sm font-semibold bg-terra-700 text-ground rounded-full hover:bg-terra-800 transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5"
         >
           {t('signIn')}
         </button>

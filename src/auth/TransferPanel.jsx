@@ -36,7 +36,7 @@ export default function TransferPanel() {
     {transferStarted && <p className="text-sm text-neutral-700">{t('transferResumeHelp')}</p>}
     {transferError && <p role="alert" className="text-sm text-danger-700 bg-danger-100 border border-danger-200 rounded-md p-3">{t('transferError')}</p>}
     <div className="flex flex-col sm:flex-row gap-3 pt-1">
-      <button className="btn-wood wood min-h-11 bg-terra-700 hover:bg-terra-800 text-ground rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed" onClick={finishTransfer} disabled={authLoading || transferBusy || recoveryBusy} data-testid="transfer-confirm">{t(transferBusy ? 'transferBusy' : 'transferGo')}</button>
+      <button className="btn-wood carved min-h-11 bg-terra-700 hover:bg-terra-800 text-ground rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed" onClick={finishTransfer} disabled={authLoading || transferBusy || recoveryBusy} data-testid="transfer-confirm">{t(transferBusy ? 'transferBusy' : 'transferGo')}</button>
       <button className="min-h-11 border border-neutral-400 text-neutral-800 hover:bg-ground rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed" onClick={cancelTransfer} data-testid="transfer-cancel" disabled={authLoading || transferBusy || transferStarted}>{t('transferCancel')}</button>
     </div>
     {trustedMode && transferStarted && (canRecoverTransfer ?

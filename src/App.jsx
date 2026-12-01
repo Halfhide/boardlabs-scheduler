@@ -119,7 +119,7 @@ function App() {
         <div className="min-h-screen overflow-x-clip">
           <IvyDefs />
           <OfflineBanner />
-          <header className="relative z-20 bg-surface/85 backdrop-blur-sm shadow-sm">
+          <header className="relative z-20 bg-surface shadow-sm">
             <IvyEdge className="left-0 right-0 -bottom-11 h-14 w-full z-0 overflow-hidden" />
             <div className="relative z-10 max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
               <h1 className="leading-none">
