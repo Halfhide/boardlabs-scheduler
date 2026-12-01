@@ -10,6 +10,7 @@ import MyPolls from './MyPolls';
 import DatePicker from '../shared/DatePicker';
 import { useTranslation } from '../../i18n/useTranslation';
 import { useAuth } from '../../auth/useAuth';
+import Ivy from '../../ivy/Ivy';
 
 function CreatePoll() {
   const { t, dateLocale } = useTranslation();
@@ -157,7 +158,8 @@ function CreatePoll() {
 
   return (
     <>
-    <div className="bg-surface rounded-lg shadow-md p-6 max-w-2xl mx-auto">
+    <div className="relative bg-surface rounded-lg shadow-md p-6 max-w-2xl mx-auto">
+      <Ivy piece="corner-c" corner="tr" />
       <h2 className="text-2xl font-bold text-ink mb-6">
         {t('createTitle')}
       </h2>
@@ -311,7 +313,7 @@ function CreatePoll() {
         <button
           type="submit"
           disabled={loading || transferStarted}
-          className="w-full bg-terra text-ground font-medium py-3 px-4 rounded-full hover:bg-terra-600 focus:outline-none focus:ring-2 focus:ring-terra focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="btn-wood wood w-full bg-terra text-ground font-medium py-3 px-4 rounded-full hover:bg-terra-600 focus:outline-none focus:ring-2 focus:ring-terra focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {loading ? t('creatingPoll') : t('createPoll')}
         </button>

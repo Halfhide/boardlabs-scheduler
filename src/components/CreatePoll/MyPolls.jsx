@@ -10,6 +10,7 @@ import {
 } from '../../utils/userPolls';
 import { useAuth } from '../../auth/useAuth';
 import { useTranslation } from '../../i18n/useTranslation';
+import Ivy from '../../ivy/Ivy';
 
 function MyPolls() {
   const { t, dateLocale } = useTranslation();
@@ -82,7 +83,8 @@ function MyPolls() {
   };
 
   return (
-    <div className="bg-surface rounded-lg shadow-md p-6 max-w-2xl mx-auto mt-6">
+    <div className="relative bg-surface rounded-lg shadow-md p-6 max-w-2xl mx-auto mt-6">
+      <Ivy piece="corner-a" corner="bl" />
       <h3 className="text-lg font-bold text-ink mb-1">{t('yourPolls')}</h3>
       <p className="text-xs text-neutral-500 mb-2">
         {uid ? t('yourPollsHintSynced') : t('yourPollsHint')}

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import CreatePoll from './components/CreatePoll/CreatePoll';
 import PollView from './components/PollView/PollView';
@@ -11,13 +12,29 @@ import AccountMenu from './components/shared/AccountMenu';
 import Logo from './components/shared/Logo';
 import PrivacyPage from './components/shared/PrivacyPage';
 import DonateButton from './components/shared/DonateButton';
+import { IvyDefs, IvyEdge, IvyRunner } from './ivy/Ivy';
+
+// The page regrows from the toggle when the language changes (feature
+// 28): a same-document view transition where the browser supports it
+function regrowTo(event, apply) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || reduce) {
+    apply();
+    return;
+  }
+  const r = event.currentTarget.getBoundingClientRect();
+  const root = document.documentElement;
+  root.style.setProperty('--vt-x', `${Math.round(((r.left + r.width / 2) / window.innerWidth) * 100)}%`);
+  root.style.setProperty('--vt-y', `${Math.round(((r.top + r.height / 2) / window.innerHeight) * 100)}%`);
+  document.startViewTransition(() => flushSync(apply));
+}
 
 function LanguageToggle() {
   const { lang, setLang } = useTranslation();
 
   const button = (value, label) => (
     <button
-      onClick={() => setLang(value)}
+      onClick={(e) => { if (value !== lang) regrowTo(e, () => setLang(value)); }}
       aria-pressed={lang === value}
       className={`relative px-2.5 py-1 text-xs font-semibold transition-colors first:rounded-l-full last:rounded-r-full after:absolute after:inset-x-0 after:-inset-y-2.5 ${
         lang === value
@@ -80,6 +97,7 @@ function Footer() {
 
   return (
     <footer className="max-w-4xl mx-auto px-4 py-8 flex flex-col items-center gap-4">
+      <IvyRunner className="relative! block w-full max-w-xl h-16 -mb-2" />
       <DonateButton />
       <p className="text-sm text-neutral-600 flex items-center gap-2">
         <span>MeppleTime</span>
@@ -98,10 +116,12 @@ function App() {
       <AuthProvider>
       <Router>
         <RouteHead />
-        <div className="min-h-screen bg-ground">
+        <div className="min-h-screen overflow-x-clip">
+          <IvyDefs />
           <OfflineBanner />
-          <header className="bg-surface shadow-sm">
-            <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+          <header className="relative z-20 bg-surface/85 backdrop-blur-sm shadow-sm">
+            <IvyEdge className="left-0 right-0 -bottom-11 h-14 w-full z-0 overflow-hidden" />
+            <div className="relative z-10 max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
               <h1 className="leading-none">
                 <Link to="/" aria-label="MeppleTime home" className="inline-flex rounded-full">
                   <Logo />

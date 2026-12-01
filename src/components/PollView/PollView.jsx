@@ -38,6 +38,7 @@ import DateModal from './DateModal';
 import Results from '../Results/Results';
 import { diceRoll } from '../../utils/diceRoll';
 import { useTranslation } from '../../i18n/useTranslation';
+import Ivy from '../../ivy/Ivy';
 
 // Guests ride along in attendee lists and counts (feature 17)
 const playerCount = (votes) => votes.reduce((n, v) => n + voteWeight(v), 0);
@@ -206,7 +207,8 @@ function PollView() {
   return (
     <div className="space-y-6">
       {/* Poll Header */}
-      <div className="bg-surface rounded-lg shadow-md p-6">
+      <div className="relative bg-surface rounded-lg shadow-md p-6">
+        <Ivy piece="corner-b" corner="bl" />
         <div className="flex justify-between items-start mb-4">
           <h2 className="text-3xl font-bold text-ink">{poll.title}</h2>
 
@@ -222,7 +224,8 @@ function PollView() {
 
       {/* Finalized banner - the decision everyone came for */}
       {finalizedDate && (
-        <div className="bg-sage-100 border-2 border-sage-500 rounded-lg p-5">
+        <div className="relative bg-sage-100 border-2 border-sage-500 rounded-lg p-5">
+          <Ivy piece="corner-a" corner="tr" />
           <div className="flex items-start gap-3">
             <span className="text-3xl">🎉</span>
             <div className="flex-1">
@@ -340,7 +343,7 @@ function PollView() {
                 <button
                   onClick={handleSaveName}
                   disabled={!tempName.trim()}
-                  className="w-full sm:w-auto px-6 py-3 bg-ground text-terra-700 font-semibold rounded-full hover:bg-terra-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-terra-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                  className="btn-wood wood-light w-full sm:w-auto px-6 py-3 bg-ground text-terra-700 font-semibold rounded-full hover:bg-terra-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-terra-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
                 >
                   {t('continueButton')}
                 </button>

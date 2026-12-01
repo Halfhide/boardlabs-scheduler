@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from '../../i18n/useTranslation';
+import Ivy from '../../ivy/Ivy';
 
 // Mirrors the default EXPIRY_MONTHS of api/expire-polls.js; keep the
 // two in sync if the retention window ever changes.
@@ -15,7 +16,8 @@ function PrivacyPage() {
   const extLink = 'underline text-terra-700 hover:text-terra-800';
 
   return (
-    <div className="bg-surface rounded-lg shadow-md p-6 max-w-2xl mx-auto">
+    <div className="relative bg-surface rounded-lg shadow-md p-6 max-w-2xl mx-auto">
+      <Ivy piece="corner-b" corner="tr" />
       <h2 className="text-2xl font-bold text-ink mb-4">{t('privacyTitle')}</h2>
       <p className={body}>{t('privacyIntro')}</p>
 
