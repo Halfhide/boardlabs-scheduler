@@ -46,6 +46,17 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Ivy symbols (feature 28) are generated into landing/index.html
+      # and src/ivy/ivy.generated.js by scripts/generate-ivy.mjs.
+      - name: Check generated ivy is not stale
+        run: |
+          node scripts/generate-ivy.mjs
+          if [ -n "$(git status --porcelain -- landing/index.html src/ivy/)" ]; then
+            git status --porcelain -- landing/index.html src/ivy/
+            echo "::error::Generated ivy is stale. Run: node scripts/generate-ivy.mjs and commit the result."
+            exit 1
+          fi
+
       # The Polish landing (landing/pl/index.html) is generated from
       # landing/index.html and committed; a landing copy change without
       # re-running the generator would silently ship a stale Polish page.
