@@ -343,7 +343,7 @@ function PollView() {
                 <button
                   onClick={handleSaveName}
                   disabled={!tempName.trim()}
-                  className="btn-wood wood-light w-full sm:w-auto px-6 py-3 bg-ground text-terra-700 font-semibold rounded-full hover:bg-terra-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-terra-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                  className="btn-wood carved-light w-full sm:w-auto px-6 py-3 bg-ground text-terra-700 font-semibold rounded-full hover:bg-terra-100 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-terra-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
                 >
                   {t('continueButton')}
                 </button>
