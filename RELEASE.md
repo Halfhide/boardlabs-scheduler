@@ -19,6 +19,8 @@ No new Firestore rules deployment is required for v2: the current rules deny cli
 
 The Vercel app project must already provide FIREBASE_SERVICE_ACCOUNT, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_APP_ID and VITE_RECAPTCHA_SITE_KEY. Existing CRON_SECRET remains required for expiry. Never place server credentials in a VITE_ variable or commit them.
 
+Usage stats (feature 26): STATS_ADMIN_EMAILS (comma-separated verified emails allowed to open /stats) in the Vercel app project; without it nobody can open the page. Vercel Web Analytics must be enabled in the app project before the release that loads it.
+
 Firebase must have Anonymous Auth, email-link sign-in and Google enabled, with app.meppletime.today authorized. The server service account needs its existing Firestore read/write rights, Firebase Auth user-read rights (revocation checks), and read access to project Auth configuration for the build gate. App Check verification is mandatory at runtime. Real OAuth and email delivery require separate live verification.
 
 Production builds run scripts/check-production.mjs before Vite. It checks required settings and reads provider/domain configuration, Auth and Firestore without changing cloud data. It refuses emulator/debug flags, mismatched projects and missing providers. A refused build must be fixed, not bypassed. This gate has not yet been executed against the live project in this session because cloud authentication is unavailable.

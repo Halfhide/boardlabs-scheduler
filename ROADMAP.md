@@ -58,9 +58,9 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 23 | MeppleTime date picker | 7  | done        |
 | 24 | SEO + GEO pass      | 7     | done        |
 | 25 | Website analytics   | 7     | done        |
-| 26 | Usage stats page    | 7     | not started |
+| 26 | Usage stats page    | 7     | in review   |
 | 27 | Landing visual pass | 7     | done        |
-| 28 | Ivy, website + app  | 7     | in review   |
+| 28 | Ivy, website + app  | 7     | done        |
 
 ## Phase 1: Poll lifecycle (foundations)
 
@@ -1236,7 +1236,8 @@ edited; plans change.
 
 Status: done (17 Nov 2026, PR #16, a03907f; verified live: a real
 browser visit is accepted by /_vercel/insights/view). Vercel Web Analytics on the landing
-project only (landing, PL page, guides, 404); the app gets none. Goal:
+project only (landing, PL page, guides, 404); the app got none until
+feature 26 (17 Dec 2026) added it there too. Goal:
 see visits, top pages and referrers (ChatGPT, Perplexity, Reddit, BGG)
 that Search Console cannot show. Chosen over GA4 because GA4 sets
 cookies (consent banner) and contradicts the "no tracking" promise.
@@ -1251,18 +1252,64 @@ and the website counts page views anonymously. Analytics must be
 enabled in the meppletime-landing project BEFORE this ships, or the
 script path does not exist.
 
-### 26. Usage stats page (added 17 Nov 2026, later, on Adam's request)
+### 26. Usage stats page (added 17 Nov 2026; built 17 Dec 2026 on Adam's request)
 
-Status: not started (Adam: "we'll do that later"). Question it
-answers: are people actually using the app? Measure from the app's
-own Firestore data, no tracker: game nights locked (polls with a
-finalized date, the main number), polls created, polls with 3+
-voters, voters per poll, feature use (game voting, deadline, player
-counts), returning organizers and new accounts, per week. Plan: the
-existing daily cron also writes an anonymous aggregate snapshot
-(polls expire after a year, so snapshots keep the history), and an
-in-app Stats page only Adam's account can open. No new personal data;
-check whether the Firestore rules need a change and say so loudly.
+Status: in review (17 Dec 2026). Adam: "build the stats page, turn
+visit counting on, and also measure what games are most popular".
+Question it answers: are people actually using the app?
+
+- Private page app.meppletime.today/stats, loaded on demand. The
+  server answers only accounts whose verified email is listed in the
+  Vercel env var STATS_ADMIN_EMAILS (comma-separated; Production, and
+  Preview to check it on a preview). Everyone else, signed in or not,
+  gets the same "page not found", and the tab title stays plain.
+- GET /api/stats (server/stats-handler.mjs): App Check proof, then the
+  Firebase ID token (revocation checked), not anonymous, verified
+  email on the list. Reads every poll in `polls` and `pollsV2`, the
+  stored weeks and the Auth user list; returns counts only, no names,
+  poll titles, comments or ids. Read-only, so previews may call it.
+- What it shows: game nights with a date picked (the headline),
+  polls created, people who voted (per browser or account), open
+  polls; the last 12 weeks as a stacked column chart (date picked or
+  not) with a readout and a table view; share of polls with 3+
+  voters, game voting, a deadline, player limits, comments; average
+  voters, votes, comments, game suggestions; accounts, new accounts
+  this week, organizers (with an account), organizers who came back
+  (polls in 2+ different weeks), guests, older unclaimed polls; the
+  top 15 games by number of polls (BoardGameGeek games count as one
+  whatever the typed title, and link to BGG; free-text games are
+  matched by title; user-supplied links are never shown); links to
+  the Vercel Analytics dashboards for app and website visits.
+- History: the nightly expiry cron counts every poll in the same scan,
+  before deleting expired ones, and stores the weekly totals in
+  `_statsWeeks/{monday}` (UTC weeks). A stored week keeps the highest
+  value ever seen, so deleted polls never lower it; the page merges
+  stored and live weeks the same way. Totals come from the weeks;
+  people, organizers, guests and open polls cover stored polls only.
+  A failed snapshot is reported in the cron response and never blocks
+  the expiry.
+- Visit counting: the app now loads the same cookie-free Vercel Web
+  Analytics snippet as the website (src/analytics.js), on
+  app.meppletime.today only. Before sending, poll links become
+  /poll/[id], query strings and fragments are dropped (email sign-in
+  links carry one-time codes) and /stats is not counted; Vercel's
+  script itself drops same-site referrers. Web Analytics must be
+  enabled in the Vercel app project (boardlabs-scheduler) BEFORE this
+  ships, or the script path does not exist. vercel.json keeps
+  /_vercel/ out of the SPA rewrite: before this change that path
+  answered with the app's HTML (checked 17 Dec 2026), which would load
+  as a broken script. Privacy page (EN/PL),
+  landing FAQ 9 and llms.txt now say both app and website count page
+  views anonymously, and that weekly totals are kept.
+- Firestore rules: NO change. `_statsWeeks` matches no rule, so
+  clients are denied; the server uses the Admin SDK.
+- Cost note: the page and the cron each read every poll. Fine at
+  today's size; past roughly 20,000 polls switch the page to the
+  stored weeks only.
+- Tests: server/stats.test.js and src/analytics.test.js (unit), the
+  cron snapshot case in server/expire-polls.test.js, and the emulator
+  suite tests/security/stats-browser.mjs (access refusals, counts,
+  empty, full, stale and not-found states at 1440 and 390 in EN/PL).
 
 ### 27. Landing visual pass, "AbramsX treatment" (added 17 Nov 2026 on Adam's request)
 
@@ -1302,7 +1349,8 @@ sprout, regrow flag in sessionStorage).
 
 ### 28. Ivy on the website and the app (added 1 Dec 2026 on Adam's request)
 
-Status: in review (1 Dec 2026). Adam: the branches "must be much more
+Status: done (live 1 Dec 2026, PR #18 8161604; hotfix PR #19 228f108
+restored the sign-in dialog and removed the wood grain from buttons). Adam: the branches "must be much more
 diverse and they need to entangle elements that they're attached to
 more, like poison ivy vines ... make it into ivy", and "the same style
 should be applied to the app itself, not only the website".
@@ -1679,4 +1727,7 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
   "AbramsX treatment") in review.
 - 1 Dec 2026: feature 27 marked done (live since 17 Nov); feature 28
   (generated ivy on the website and the storybook layer in the app)
+  in review.
+- 17 Dec 2026: feature 28 marked done (live since 1 Dec, hotfix #19);
+  feature 26 (usage stats page, app visit counting, popular games)
   in review.

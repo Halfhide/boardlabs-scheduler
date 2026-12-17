@@ -10,9 +10,15 @@
 // - FIREBASE_SERVICE_ACCOUNT: the full service-account JSON
 // - CRON_SECRET: shared secret, sent by Vercel cron automatically
 // - EXPIRY_MONTHS (optional): override the 12-month window
+//
+// The same scan also counts every poll, including the ones about to
+// expire, and stores the weekly usage totals (feature 26, see
+// server/stats.mjs), so the stats keep their history after deletion.
+// A failed snapshot is reported but never blocks the expiry.
 
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldPath } from 'firebase-admin/firestore';
+import { createStatsAccumulator, saveWeeklySnapshot } from '../server/stats.mjs';
 
 const BATCH_LIMIT = 500; // Firestore's max writes per batch
 
@@ -64,6 +70,8 @@ export default async function handler(req, res) {
 
   try {
     const db = getDb();
+    const now = Date.now();
+    const stats = createStatsAccumulator(now);
     let scanned = 0;
     const expiredIds = [];
     for (const collectionName of ['polls', 'pollsV2']) {
@@ -76,6 +84,7 @@ export default async function handler(req, res) {
         const batch = db.batch();
         let deletes = 0;
         for (const doc of snapshot.docs) {
+          stats.add(doc.data());
           const latest = latestDate(doc.data());
           if (latest && latest < cutoff) { batch.delete(doc.ref); expiredIds.push(doc.id); deletes++; }
         }
@@ -85,12 +94,21 @@ export default async function handler(req, res) {
       }
     }
 
+    let statsWeeks;
+    try {
+      statsWeeks = await saveWeeklySnapshot(db, stats.weeks(), now);
+    } catch (err) {
+      console.error('Usage stats snapshot failed:', err?.code || err?.name || 'error');
+      statsWeeks = 'failed';
+    }
+
     send(200, {
       scanned,
       deleted: expiredIds.length,
       deletedIds: expiredIds,
       cutoff,
-      months
+      months,
+      statsWeeks
     });
   } catch (err) {
     console.error('Poll expiry failed:', err);

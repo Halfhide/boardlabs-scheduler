@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import CreatePoll from './components/CreatePoll/CreatePoll';
@@ -13,6 +13,10 @@ import Logo from './components/shared/Logo';
 import PrivacyPage from './components/shared/PrivacyPage';
 import DonateButton from './components/shared/DonateButton';
 import { IvyDefs, IvyEdge, IvyRunner } from './ivy/Ivy';
+
+// The private usage stats page (feature 26) loads on demand, so the
+// app everyone else uses does not carry its code
+const StatsPage = lazy(() => import('./components/Stats/StatsPage'));
 
 // The page regrows from the toggle when the language changes (feature
 // 28): a same-document view transition where the browser supports it
@@ -140,6 +144,7 @@ function App() {
               <Route path="/" element={<CreatePoll />} />
               <Route path="/poll/:pollId" element={<PollView />} />
               <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/stats" element={<Suspense fallback={null}><StatsPage /></Suspense>} />
             </Routes>
           </main>
 

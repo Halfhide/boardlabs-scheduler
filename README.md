@@ -119,6 +119,11 @@ real security (see the note in `firebase-rules.txt`).
 Votes and comments are written inside Firestore transactions so concurrent
 voters do not overwrite each other.
 
+Usage stats (feature 26): the nightly cron also stores anonymous weekly
+totals in `_statsWeeks/{monday}` (counts and game titles only, kept after
+polls expire). The private page `/stats` shows them to the accounts listed
+in the `STATS_ADMIN_EMAILS` server setting; see ROADMAP feature 26.
+
 Note: polls are public. The Firestore rules keep a poll's title, creation
 time and set of dates immutable and forbid deletion, but anyone with the
 link can still add or change votes, so this is meant for friendly groups,
