@@ -25,3 +25,27 @@ it('expires both legacy and trusted polls while retaining future and malformed d
   expect(deleted).toEqual(['polls/old', 'pollsV2/old']);
   expect(JSON.parse(res.end.mock.calls[0][0])).toMatchObject({ scanned: 6, deleted: 2 });
 });
+it('stores weekly usage totals counted before the expiry, and a failed snapshot never blocks the expiry', async () => {
+  const deleted = [], stored = [];
+  mocks.db.batch.mockImplementation(() => ({ delete: ref => deleted.push(ref), set: (ref, value) => stored.push([ref, value]), commit: async () => {} }));
+  mocks.db.collection.mockImplementation(name => {
+    if (name === '_statsWeeks') return { get: async () => ({ docs: [] }), doc: id => `${name}/${id}` };
+    const query = { orderBy: () => query, limit: () => query, get: async () => ({ size: 1, docs: [
+      { id: 'old', ref: `${name}/old`, data: () => ({ createdAt: { toMillis: () => Date.parse('2019-12-30T10:00:00Z') }, dates: [{ date: '2020-01-01', votes: [], comments: [] }] }) },
+    ] }) }; return query;
+  });
+  const res = response(); await handler({ headers: { authorization: 'Bearer synthetic' } }, res);
+  expect(deleted).toEqual(['polls/old', 'pollsV2/old']);
+  expect(stored).toHaveLength(1);
+  expect(stored[0][0]).toBe('_statsWeeks/2019-12-30');
+  expect(stored[0][1]).toMatchObject({ week: '2019-12-30', polls: 2 });
+  expect(JSON.parse(res.end.mock.calls[0][0])).toMatchObject({ deleted: 2, statsWeeks: 1 });
+
+  mocks.db.collection.mockImplementation(name => {
+    if (name === '_statsWeeks') return { get: async () => { throw new Error('unavailable'); } };
+    const query = { orderBy: () => query, limit: () => query, get: async () => ({ size: 0, docs: [] }) }; return query;
+  });
+  const failed = response(); await handler({ headers: { authorization: 'Bearer synthetic' } }, failed);
+  expect(failed.statusCode).toBe(200);
+  expect(JSON.parse(failed.end.mock.calls[0][0])).toMatchObject({ statsWeeks: 'failed' });
+});

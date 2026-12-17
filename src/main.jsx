@@ -7,6 +7,10 @@ import '@fontsource/figtree/600.css'
 import '@fontsource/figtree/700.css'
 import './index.css'
 import App from './App.jsx'
+import { startAnalytics } from './analytics.js'
+
+// Cookie-free page counts on the production host only (feature 26)
+startAnalytics()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
