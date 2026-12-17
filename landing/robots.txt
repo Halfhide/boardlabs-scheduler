@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.meppletime.today/sitemap.xml
+Sitemap: https://www.meepletime.today/sitemap.xml

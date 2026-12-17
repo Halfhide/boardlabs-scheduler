@@ -1,4 +1,4 @@
-// Chooses a 'yyyy-MM-dd' day through the MeppleTime DatePicker UI
+// Chooses a 'yyyy-MM-dd' day through the MeepleTime DatePicker UI
 // (src/components/shared/DatePicker.jsx), like a person would.
 export async function pickDate(page, id, iso) {
   const wrapper = `#${id} + [role="dialog"]`;

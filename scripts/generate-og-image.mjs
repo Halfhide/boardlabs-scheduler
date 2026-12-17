@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 mkdirSync('landing/assets', { recursive: true });
 
-const markSvg = readFileSync('landing/assets/mepple-mark.svg', 'utf8');
+const markSvg = readFileSync('landing/assets/meeple-mark.svg', 'utf8');
 const markDataUri = `data:image/svg+xml;base64,${Buffer.from(markSvg).toString('base64')}`;
 
 const html = `<!doctype html>
@@ -34,9 +34,9 @@ const html = `<!doctype html>
 </style></head>
 <body>
   <img class="mark" src="${markDataUri}" alt="">
-  <div class="word"><span class="m">Mepple</span><span class="t">Time</span></div>
+  <div class="word"><span class="m">Meeple</span><span class="t">Time</span></div>
   <div class="tag">Game night, finally scheduled.</div>
-  <div class="site">meppletime.today</div>
+  <div class="site">meepletime.today</div>
 </body></html>`;
 
 const browser = await puppeteer.launch({

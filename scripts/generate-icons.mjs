@@ -1,4 +1,4 @@
-// Builds all brand assets from the illustrated MeppleTime logotype
+// Builds all brand assets from the illustrated MeepleTime logotype
 // Adam delivered on 3 Aug 2026 (design-assets/good-logotype.svg).
 // The source SVG contains the full lockup; its wordmark is live text
 // in Bogart Extrabold (a commercial font browsers do not have), so
@@ -6,9 +6,9 @@
 // (the illustrated split calendar with the meeple).
 //
 // Outputs:
-// - src/assets/mepple-mark.svg      app header mark
+// - src/assets/meeple-mark.svg      app header mark
 // - public/favicon.svg              app favicon
-// - landing/assets/mepple-mark.svg  landing nav/hero/footer mark
+// - landing/assets/meeple-mark.svg  landing nav/hero/footer mark
 // - public/icon-192.png, icon-512.png            transparent PWA icons
 // - public/icon-maskable-512.png                 cream bg, safe zone
 // - public/apple-touch-icon.png (180)            cream bg
@@ -44,9 +44,9 @@ const mark = svg.replace(/viewBox="[^"]*"/, `viewBox="${vb}"`);
 const aspect = (box.w + 2 * pad) / (box.h + 2 * pad);
 
 for (const path of [
-  'src/assets/mepple-mark.svg',
+  'src/assets/meeple-mark.svg',
   'public/favicon.svg',
-  'landing/assets/mepple-mark.svg',
+  'landing/assets/meeple-mark.svg',
 ]) {
   writeFileSync(path, mark);
 }

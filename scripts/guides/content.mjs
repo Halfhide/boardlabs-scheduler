@@ -28,7 +28,7 @@ export const UI = {
     ogLocale: 'en_US',
     notFoundTitle: 'This page is not on the board',
     notFoundBody: 'The link may be old or mistyped. The pages below will get you back to the game.',
-    notFoundHome: 'MeppleTime home'
+    notFoundHome: 'MeepleTime home'
   },
   pl: {
     guides: 'Poradniki',
@@ -51,22 +51,22 @@ export const UI = {
     ogLocale: 'pl_PL',
     notFoundTitle: 'Tej strony nie ma na planszy',
     notFoundBody: 'Link może być nieaktualny albo zawierać literówkę. Strony poniżej pomogą wrócić do gry.',
-    notFoundHome: 'Strona główna MeppleTime'
+    notFoundHome: 'Strona główna MeepleTime'
   }
 };
 
 export const HUB = {
   en: {
     slug: 'guides',
-    title: 'Board Game Night Guides | MeppleTime',
-    description: 'Practical guides for planning board game nights: scheduling with friends, choosing what to play, and how MeppleTime compares with Doodle and other polls.',
+    title: 'Board Game Night Guides | MeepleTime',
+    description: 'Practical guides for planning board game nights: scheduling with friends, choosing what to play, and how MeepleTime compares with Doodle and other polls.',
     h1: 'Game night guides',
     intro: 'Short, practical guides to the planning side of board game nights: finding a date that works, choosing what to play, and picking the right tool for the job.'
   },
   pl: {
     slug: 'poradniki',
-    title: 'Poradniki o wieczorach planszówkowych | MeppleTime',
-    description: 'Praktyczne poradniki o planowaniu planszówek: jak umówić się ze znajomymi, jak wybrać grę i jak MeppleTime wypada na tle Doodle i innych ankiet.',
+    title: 'Poradniki o wieczorach planszówkowych | MeepleTime',
+    description: 'Praktyczne poradniki o planowaniu planszówek: jak umówić się ze znajomymi, jak wybrać grę i jak MeepleTime wypada na tle Doodle i innych ankiet.',
     h1: 'Poradniki o wieczorach planszówkowych',
     intro: 'Krótkie, praktyczne poradniki o organizacyjnej stronie planszówek: jak znaleźć termin, który pasuje wszystkim, jak wybrać grę i jakiego narzędzia do tego użyć.'
   }
@@ -91,10 +91,10 @@ export const GUIDES = [
   {
     id: 'schedule',
     published: '2026-11-17',
-    updated: '2026-11-17',
+    updated: '2026-12-17',
     en: {
       slug: 'how-to-schedule-a-board-game-night',
-      title: 'How to Schedule a Board Game Night with Friends | MeppleTime',
+      title: 'How to Schedule a Board Game Night with Friends | MeepleTime',
       description: 'Get game night on the calendar: propose a few dates, share one poll link, set a deadline and check the player count before you lock the night.',
       h1: 'How to schedule a board game night with friends',
       cardTitle: 'How to schedule a board game night',
@@ -123,13 +123,13 @@ export const GUIDES = [
 <li><strong>A fixed slot</strong>, such as the first Friday of every month. People plan around it, and you only run a poll when the slot does not work.</li>
 <li><strong>Book the next one at the table.</strong> Before everyone leaves, open a poll for the next game night while the group is still in the mood.</li>
 </ul>
-<h2>Doing it with MeppleTime</h2>
-<p>MeppleTime was built for exactly this routine. Create a poll with your candidate dates, an optional voting deadline and the minimum and maximum player count, then share the link. Friends answer yes, maybe or no without an account, the group availability view shades each date by how many people can make it, and anyone can suggest games with BoardGameGeek search. When you lock the date, everyone sees the final night and who is coming. It is free and has no ads.</p>
+<h2>Doing it with MeepleTime</h2>
+<p>MeepleTime was built for exactly this routine. Create a poll with your candidate dates, an optional voting deadline and the minimum and maximum player count, then share the link. Friends answer yes, maybe or no without an account, the group availability view shades each date by how many people can make it, and anyone can suggest games with BoardGameGeek search. When you lock the date, everyone sees the final night and who is coming. It is free and has no ads.</p>
 `
     },
     pl: {
       slug: 'jak-umowic-sie-na-planszowki',
-      title: 'Jak umówić się na planszówki ze znajomymi | MeppleTime',
+      title: 'Jak umówić się na planszówki ze znajomymi | MeepleTime',
       description: 'Jak ustalić termin planszówek: kilka konkretnych dat, jeden link do ankiety, termin głosowania i liczba graczy sprawdzona, zanim zaklepiesz wieczór.',
       h1: 'Jak umówić się na planszówki ze znajomymi',
       cardTitle: 'Jak umówić się na planszówki',
@@ -158,24 +158,24 @@ export const GUIDES = [
 <li><strong>Stały termin</strong>, na przykład pierwszy piątek miesiąca. Wszyscy planują pod niego, a ankietę robicie tylko wtedy, gdy termin akurat nie pasuje.</li>
 <li><strong>Kolejne granie ustalane przy stole.</strong> Zanim wszyscy się rozejdą, otwórz ankietę na następny wieczór, póki grupa jest jeszcze w nastroju.</li>
 </ul>
-<h2>Jak zrobić to w MeppleTime</h2>
-<p>MeppleTime powstał właśnie do tego. Utwórz ankietę z proponowanymi datami, opcjonalnym terminem głosowania oraz minimalną i maksymalną liczbą graczy, a potem udostępnij link. Znajomi odpowiadają tak, może albo nie bez zakładania konta, widok dostępności grupy cieniuje każdą datę według liczby osób, które mogą przyjść, a każdy może proponować gry z wyszukiwarką BoardGameGeek. Gdy zatwierdzisz termin, wszyscy zobaczą wybrany wieczór i listę osób, które przyjdą. Całość jest darmowa i bez reklam.</p>
+<h2>Jak zrobić to w MeepleTime</h2>
+<p>MeepleTime powstał właśnie do tego. Utwórz ankietę z proponowanymi datami, opcjonalnym terminem głosowania oraz minimalną i maksymalną liczbą graczy, a potem udostępnij link. Znajomi odpowiadają tak, może albo nie bez zakładania konta, widok dostępności grupy cieniuje każdą datę według liczby osób, które mogą przyjść, a każdy może proponować gry z wyszukiwarką BoardGameGeek. Gdy zatwierdzisz termin, wszyscy zobaczą wybrany wieczór i listę osób, które przyjdą. Całość jest darmowa i bez reklam.</p>
 `
     }
   },
   {
     id: 'doodle',
     published: '2026-11-17',
-    updated: '2026-11-17',
+    updated: '2026-12-17',
     en: {
       slug: 'doodle-alternative-for-board-game-groups',
-      title: 'A Doodle Alternative for Board Game Nights | MeppleTime',
-      description: 'How MeppleTime compares with Doodle, Rallly and chat polls for planning board game nights: date voting, game voting, player counts and free-plan limits.',
+      title: 'A Doodle Alternative for Board Game Nights | MeepleTime',
+      description: 'How MeepleTime compares with Doodle, Rallly and chat polls for planning board game nights: date voting, game voting, player counts and free-plan limits.',
       h1: 'A Doodle alternative built for board game nights',
       cardTitle: 'A Doodle alternative for game nights',
-      cardBody: 'How MeppleTime compares with Doodle, Rallly and chat polls.',
+      cardBody: 'How MeepleTime compares with Doodle, Rallly and chat polls.',
       about: ['Doodle', 'Rallly', 'Scheduling poll', 'Board game night'],
-      lead: 'Doodle, Rallly and chat polls are built to find a date. A game group also needs to agree on what to play and whether enough players can come. MeppleTime runs the date poll the same way (one link, no accounts for voters, yes, maybe or no on each date) and adds game voting with BoardGameGeek search and player counts. It is free, with no ads and no paid tier.',
+      lead: 'Doodle, Rallly and chat polls are built to find a date. A game group also needs to agree on what to play and whether enough players can come. MeepleTime runs the date poll the same way (one link, no accounts for voters, yes, maybe or no on each date) and adds game voting with BoardGameGeek search and player counts. It is free, with no ads and no paid tier.',
       body: `
 <p>If your group already uses Doodle or a poll in the group chat, you know the routine: someone lists dates, everyone ticks boxes, and the real questions start afterwards. What are we playing? Can six people play it? Who is actually coming? This page compares the common options for that job, based on each tool's own documentation.</p>
 <h2>What a game night poll needs</h2>
@@ -190,8 +190,8 @@ export const GUIDES = [
 <p class="swipe-hint">Swipe the table sideways to see all four tools.</p>
 <div class="table-scroll">
 <table class="compare">
-<caption class="sr-only">MeppleTime, Doodle, Rallly and chat polls compared for planning a board game night</caption>
-<thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">MeppleTime</th><th scope="col">Doodle (free plan)</th><th scope="col">Rallly (free plan)</th><th scope="col">Chat poll (WhatsApp, Messenger)</th></tr></thead>
+<caption class="sr-only">MeepleTime, Doodle, Rallly and chat polls compared for planning a board game night</caption>
+<thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">MeepleTime</th><th scope="col">Doodle (free plan)</th><th scope="col">Rallly (free plan)</th><th scope="col">Chat poll (WhatsApp, Messenger)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Price</th><td class="us">Free, no paid tier</td><td>Free plan, paid Pro</td><td>Free plan, paid Pro</td><td>Free in the app</td></tr>
 <tr><th scope="row">Voters need an account</th><td class="us">No</td><td>No</td><td>No</td><td>Must be in the chat</td></tr>
@@ -213,23 +213,23 @@ export const GUIDES = [
 <h2>A poll in the group chat</h2>
 <p>WhatsApp and Messenger polls are the quickest option when the group already lives in one chat. They are option polls, though: each person picks from a list, so there is no yes, maybe or no for each date, no overview of who can make which night, and choosing the game means a second poll. They work well for two or three people and an almost obvious date, and get messy beyond that.</p>
 <p><strong>Choose a chat poll if</strong> the group is small and the date is nearly settled.</p>
-<h2>MeppleTime</h2>
-<p>MeppleTime takes the Doodle-style date poll and adds what game nights need. Anyone in the poll can suggest games with live BoardGameGeek search and vote for every game they would enjoy; the leading game appears next to the winning date. You can set a minimum and maximum player count, so each date shows whether enough people can play, and an optional voting deadline closes the poll on its own. A group availability view shades each date by how many people can come, and a table shows everyone's answers side by side.</p>
+<h2>MeepleTime</h2>
+<p>MeepleTime takes the Doodle-style date poll and adds what game nights need. Anyone in the poll can suggest games with live BoardGameGeek search and vote for every game they would enjoy; the leading game appears next to the winning date. You can set a minimum and maximum player count, so each date shows whether enough people can play, and an optional voting deadline closes the poll on its own. A group availability view shades each date by how many people can come, and a table shows everyone's answers side by side.</p>
 <p>It is free, with no ads and no paid tier, works in English and Polish, and its code is open source (GPL-3). Two honest limits: polls offer whole days rather than time slots, and there is no calendar export.</p>
-<p><strong>Choose MeppleTime if</strong> you are planning a board game night and want the date, the game and the head count settled in one place.</p>
+<p><strong>Choose MeepleTime if</strong> you are planning a board game night and want the date, the game and the head count settled in one place.</p>
 <h2>Sources</h2>
 ${sourceList('en')}
 `
     },
     pl: {
       slug: 'alternatywa-dla-doodle-do-planszowek',
-      title: 'Alternatywa dla Doodle do planowania planszówek | MeppleTime',
-      description: 'Porównanie MeppleTime z Doodle, Rallly i ankietami na czacie przy planowaniu planszówek: głosowanie na terminy i gry, liczba graczy, limity darmowych planów.',
+      title: 'Alternatywa dla Doodle do planowania planszówek | MeepleTime',
+      description: 'Porównanie MeepleTime z Doodle, Rallly i ankietami na czacie przy planowaniu planszówek: głosowanie na terminy i gry, liczba graczy, limity darmowych planów.',
       h1: 'Alternatywa dla Doodle stworzona z myślą o planszówkach',
       cardTitle: 'Alternatywa dla Doodle do planszówek',
-      cardBody: 'Jak MeppleTime wypada na tle Doodle, Rallly i ankiet na czacie.',
+      cardBody: 'Jak MeepleTime wypada na tle Doodle, Rallly i ankiet na czacie.',
       about: ['Doodle', 'Rallly', 'Ankieta terminów', 'Wieczór planszówkowy'],
-      lead: 'Doodle, Rallly i ankiety na czacie służą do znalezienia terminu. Grupa planszówkowa musi jeszcze ustalić, w co zagra i czy zbierze się wystarczająco dużo osób. MeppleTime prowadzi ankietę terminów tak samo (jeden link, głosujący bez kont, tak, może albo nie przy każdej dacie), a do tego ma głosowanie na gry z wyszukiwarką BoardGameGeek i liczbę graczy. Jest darmowy, bez reklam i bez płatnej wersji.',
+      lead: 'Doodle, Rallly i ankiety na czacie służą do znalezienia terminu. Grupa planszówkowa musi jeszcze ustalić, w co zagra i czy zbierze się wystarczająco dużo osób. MeepleTime prowadzi ankietę terminów tak samo (jeden link, głosujący bez kont, tak, może albo nie przy każdej dacie), a do tego ma głosowanie na gry z wyszukiwarką BoardGameGeek i liczbę graczy. Jest darmowy, bez reklam i bez płatnej wersji.',
       body: `
 <p>Jeśli wasza ekipa korzysta już z Doodle albo z ankiety na grupowym czacie, zna ten schemat: ktoś wypisuje daty, wszyscy zaznaczają kratki, a prawdziwe pytania zaczynają się później. W co gramy? Czy da się w to zagrać w sześć osób? Kto naprawdę przyjdzie? Poniżej porównujemy popularne narzędzia do tego zadania na podstawie dokumentacji samych dostawców.</p>
 <h2>Czego potrzebuje ankieta na planszówki</h2>
@@ -244,8 +244,8 @@ ${sourceList('en')}
 <p class="swipe-hint">Przesuń tabelę w bok, aby zobaczyć wszystkie cztery narzędzia.</p>
 <div class="table-scroll">
 <table class="compare">
-<caption class="sr-only">Porównanie MeppleTime, Doodle, Rallly i ankiet na czacie przy planowaniu wieczoru planszówkowego</caption>
-<thead><tr><th scope="col"><span class="sr-only">Funkcja</span></th><th scope="col" class="us">MeppleTime</th><th scope="col">Doodle (plan darmowy)</th><th scope="col">Rallly (plan darmowy)</th><th scope="col">Ankieta na czacie (WhatsApp, Messenger)</th></tr></thead>
+<caption class="sr-only">Porównanie MeepleTime, Doodle, Rallly i ankiet na czacie przy planowaniu wieczoru planszówkowego</caption>
+<thead><tr><th scope="col"><span class="sr-only">Funkcja</span></th><th scope="col" class="us">MeepleTime</th><th scope="col">Doodle (plan darmowy)</th><th scope="col">Rallly (plan darmowy)</th><th scope="col">Ankieta na czacie (WhatsApp, Messenger)</th></tr></thead>
 <tbody>
 <tr><th scope="row">Cena</th><td class="us">Darmowy, bez płatnej wersji</td><td>Plan darmowy i płatny Pro</td><td>Plan darmowy i płatny Pro</td><td>Darmowa w aplikacji</td></tr>
 <tr><th scope="row">Głosujący potrzebują konta</th><td class="us">Nie</td><td>Nie</td><td>Nie</td><td>Trzeba być na czacie</td></tr>
@@ -267,10 +267,10 @@ ${sourceList('en')}
 <h2>Ankieta na grupowym czacie</h2>
 <p>Ankiety w WhatsAppie i Messengerze to najszybsze rozwiązanie, gdy cała grupa i tak siedzi na jednym czacie. To jednak ankiety z listą opcji: każdy wybiera z listy, więc nie ma odpowiedzi tak, może albo nie przy każdej dacie ani zestawienia, kto może którego wieczoru, a wybór gry wymaga drugiej ankiety. Sprawdzają się przy dwóch, trzech osobach i niemal oczywistym terminie, przy większej grupie robi się chaos.</p>
 <p><strong>Ankieta na czacie sprawdzi się, jeśli</strong> grupa jest mała, a termin prawie ustalony.</p>
-<h2>MeppleTime</h2>
-<p>MeppleTime bierze ankietę terminów w stylu Doodle i dodaje to, czego potrzebuje wieczór gier. Każdy uczestnik ankiety może proponować gry z podpowiedziami z BoardGameGeek i głosować na wszystkie, w które chętnie zagra; prowadząca gra pojawia się obok zwycięskiego terminu. Możesz ustawić minimalną i maksymalną liczbę graczy, dzięki czemu przy każdej dacie widać, czy zbierze się komplet, a opcjonalny termin głosowania sam zamyka ankietę. Widok dostępności grupy cieniuje każdą datę według liczby osób, które mogą przyjść, a tabela pokazuje odpowiedzi wszystkich obok siebie.</p>
+<h2>MeepleTime</h2>
+<p>MeepleTime bierze ankietę terminów w stylu Doodle i dodaje to, czego potrzebuje wieczór gier. Każdy uczestnik ankiety może proponować gry z podpowiedziami z BoardGameGeek i głosować na wszystkie, w które chętnie zagra; prowadząca gra pojawia się obok zwycięskiego terminu. Możesz ustawić minimalną i maksymalną liczbę graczy, dzięki czemu przy każdej dacie widać, czy zbierze się komplet, a opcjonalny termin głosowania sam zamyka ankietę. Widok dostępności grupy cieniuje każdą datę według liczby osób, które mogą przyjść, a tabela pokazuje odpowiedzi wszystkich obok siebie.</p>
 <p>Jest darmowy, bez reklam i bez płatnej wersji, działa po polsku i po angielsku, a jego kod jest otwarty (GPL-3). Dwa uczciwe ograniczenia: ankieta proponuje całe dni, a nie konkretne godziny, i nie ma eksportu do kalendarza.</p>
-<p><strong>MeppleTime sprawdzi się, jeśli</strong> planujesz wieczór planszówkowy i chcesz ustalić termin, grę i skład w jednym miejscu.</p>
+<p><strong>MeepleTime sprawdzi się, jeśli</strong> planujesz wieczór planszówkowy i chcesz ustalić termin, grę i skład w jednym miejscu.</p>
 <h2>Źródła</h2>
 ${sourceList('pl')}
 `
@@ -279,10 +279,10 @@ ${sourceList('pl')}
   {
     id: 'choose',
     published: '2026-11-17',
-    updated: '2026-11-17',
+    updated: '2026-12-17',
     en: {
       slug: 'how-to-choose-a-board-game-as-a-group',
-      title: 'How to Choose a Board Game to Play as a Group | MeppleTime',
+      title: 'How to Choose a Board Game to Play as a Group | MeepleTime',
       description: 'Pick the game for game night without a long debate: filter by player count and time, collect suggestions, then vote for everything you would enjoy.',
       h1: 'How to choose what to play at game night',
       cardTitle: 'How to choose what to play',
@@ -309,13 +309,13 @@ ${sourceList('pl')}
 </ul>
 <h2>7. Take turns picking in a regular group</h2>
 <p>Groups that meet often can skip the vote now and then and take turns choosing. It spreads the teaching load, brings new games to the table, and gives everyone a night that feels like theirs.</p>
-<h2>Doing it with MeppleTime</h2>
-<p>In a MeppleTime poll, anyone can suggest games with live BoardGameGeek search, so the right title and its link come up as you type. Everyone can vote for as many suggestions as they like, which is approval voting without having to explain it. The game with the most votes appears next to the winning date; if two games tie, the one suggested first leads. The minimum and maximum player count you set when creating the poll shows which dates have enough players. Planning the date as well? See <a href="{{guide:schedule}}">how to schedule a board game night</a>.</p>
+<h2>Doing it with MeepleTime</h2>
+<p>In a MeepleTime poll, anyone can suggest games with live BoardGameGeek search, so the right title and its link come up as you type. Everyone can vote for as many suggestions as they like, which is approval voting without having to explain it. The game with the most votes appears next to the winning date; if two games tie, the one suggested first leads. The minimum and maximum player count you set when creating the poll shows which dates have enough players. Planning the date as well? See <a href="{{guide:schedule}}">how to schedule a board game night</a>.</p>
 `
     },
     pl: {
       slug: 'jak-wybrac-gre-na-wieczor-planszowkowy',
-      title: 'Jak wybrać grę na wieczór planszówkowy | MeppleTime',
+      title: 'Jak wybrać grę na wieczór planszówkowy | MeepleTime',
       description: 'Jak wybrać grę bez długiej dyskusji: odsiej tytuły po liczbie graczy i czasie, zbierz propozycje, a potem głosujcie na wszystko, w co chętnie zagracie.',
       h1: 'Jak wybrać grę na wieczór planszówkowy',
       cardTitle: 'Jak wybrać grę na wieczór',
@@ -342,8 +342,8 @@ ${sourceList('pl')}
 </ul>
 <h2>7. W stałej ekipie wybierajcie po kolei</h2>
 <p>Grupy, które spotykają się często, mogą czasem pominąć głosowanie i wybierać grę po kolei. Tłumaczenie zasad rozkłada się na więcej osób, na stół trafiają nowe tytuły, a każdy ma swój wieczór.</p>
-<h2>Jak zrobić to w MeppleTime</h2>
-<p>W ankiecie MeppleTime każdy może proponować gry z wyszukiwarką BoardGameGeek, więc właściwy tytuł i link do niego pojawiają się już podczas pisania. Każdy może zagłosować na dowolnie wiele propozycji, czyli głosowanie aprobujące działa samo, bez tłumaczenia. Gra z największą liczbą głosów pojawia się obok zwycięskiego terminu, a przy remisie prowadzi ta zaproponowana wcześniej. Minimalna i maksymalna liczba graczy, ustawiona przy tworzeniu ankiety, pokazuje, w które dni zbierze się komplet. Ustalasz też termin? Zobacz, <a href="{{guide:schedule}}">jak umówić się na planszówki</a>.</p>
+<h2>Jak zrobić to w MeepleTime</h2>
+<p>W ankiecie MeepleTime każdy może proponować gry z wyszukiwarką BoardGameGeek, więc właściwy tytuł i link do niego pojawiają się już podczas pisania. Każdy może zagłosować na dowolnie wiele propozycji, czyli głosowanie aprobujące działa samo, bez tłumaczenia. Gra z największą liczbą głosów pojawia się obok zwycięskiego terminu, a przy remisie prowadzi ta zaproponowana wcześniej. Minimalna i maksymalna liczba graczy, ustawiona przy tworzeniu ankiety, pokazuje, w które dni zbierze się komplet. Ustalasz też termin? Zobacz, <a href="{{guide:schedule}}">jak umówić się na planszówki</a>.</p>
 `
     }
   }

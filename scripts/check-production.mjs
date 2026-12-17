@@ -21,7 +21,7 @@ if (process.env.VERCEL_ENV === 'production') {
   const config = await response.json();
   if (!config.signIn?.anonymous?.enabled) throw new Error('Firebase Anonymous Auth must be enabled before this release');
   if (!config.signIn?.email?.enabled || config.signIn.email.passwordRequired) throw new Error('Firebase email-link sign-in must be enabled');
-  if (!config.authorizedDomains?.includes('app.meppletime.today')) throw new Error('Production auth domain is not authorized');
+  if (!config.authorizedDomains?.includes('app.meepletime.today')) throw new Error('Production auth domain is not authorized');
   const google = await fetch(`https://identitytoolkit.googleapis.com/admin/v2/projects/${encodeURIComponent(projectId)}/defaultSupportedIdpConfigs/google.com`, {
     headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000),
   });

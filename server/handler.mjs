@@ -14,7 +14,9 @@ export async function trustedHandler(req, res, route) {
   };
   if (req.method !== 'POST' || !routes.includes(route)) return send(405, { error: 'Request refused' });
   const origin = req.headers.origin;
-  const allowed = emulatorMode ? ['http://127.0.0.1:15173'] : ['https://app.meppletime.today'];
+  // Both addresses during the rename overlap (feature 29); drop the old one
+  // once app.meppletime.today redirects (not before 16 Jan 2027)
+  const allowed = emulatorMode ? ['http://127.0.0.1:15173'] : ['https://app.meepletime.today', 'https://app.meppletime.today'];
   // Preview deployments share the live database: trusted APIs intentionally refuse previews.
   if (!allowed.includes(origin) || (!emulatorMode && process.env.VERCEL_ENV === 'preview')
     || req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return send(403, { error: 'Request refused' });

@@ -8,7 +8,7 @@ import { trustedHandler } from './handler.mjs';
 
 async function call({ route = 'trusted-activity', headers = {}, body = {}, method = 'POST' } = {}) {
   const res = { setHeader: vi.fn(), end: vi.fn() };
-  await trustedHandler({ method, headers: { origin: 'https://app.meppletime.today', 'content-type': 'application/json',
+  await trustedHandler({ method, headers: { origin: 'https://app.meepletime.today', 'content-type': 'application/json',
     authorization: 'Bearer identity', 'x-firebase-appcheck': 'attestation', ...headers }, body }, res, route);
   return res;
 }
@@ -27,6 +27,11 @@ describe('production API boundary', () => {
     expect(res.statusCode).toBe(400);
     expect(res.end).toHaveBeenCalledWith('{"error":"Request refused"}');
     expect(mocks.activity).not.toHaveBeenCalled();
+  });
+  it('accepts the old app address during the rename overlap, and nothing that only looks like it', async () => {
+    expect((await call({ headers: { origin: 'https://app.meppletime.today' } })).statusCode).toBe(200);
+    expect((await call({ headers: { origin: 'https://app.meppletime.today.evil.example' } })).statusCode).toBe(403);
+    expect((await call({ headers: { origin: 'http://app.meepletime.today' } })).statusCode).toBe(403);
   });
   it('rejects alternate origins, methods, routes and media types', async () => {
     expect((await call({ headers: { origin: 'https://preview.vercel.app' } })).statusCode).toBe(403);

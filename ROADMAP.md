@@ -1,5 +1,9 @@
 # Development Roadmap
 
+The product was renamed from MeppleTime (a typo) to MeepleTime on
+17 Dec 2026 (feature 29). Entries written before that keep the old
+spelling.
+
 This is the agreed development plan for Board Game Scheduler. It was
 distilled from a feature review with Adam on 15 Jul 2026: 15 candidate
 features were proposed, 11 accepted, 4 rejected (see bottom).
@@ -58,9 +62,11 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 23 | MeppleTime date picker | 7  | done        |
 | 24 | SEO + GEO pass      | 7     | done        |
 | 25 | Website analytics   | 7     | done        |
-| 26 | Usage stats page    | 7     | in review   |
+| 26 | Usage stats page    | 7     | done        |
 | 27 | Landing visual pass | 7     | done        |
 | 28 | Ivy, website + app  | 7     | done        |
+| 29 | Rename to MeepleTime | 7    | in review   |
+| 30 | Finalize nudges + stats split | 7 | not started |
 
 ## Phase 1: Poll lifecycle (foundations)
 
@@ -1254,7 +1260,8 @@ script path does not exist.
 
 ### 26. Usage stats page (added 17 Nov 2026; built 17 Dec 2026 on Adam's request)
 
-Status: in review (17 Dec 2026). Adam: "build the stats page, turn
+Status: done (live 17 Dec 2026, PR #20 c151989; Adam opened the page
+with real data the same day). Adam: "build the stats page, turn
 visit counting on, and also measure what games are most popular".
 Question it answers: are people actually using the app?
 
@@ -1384,6 +1391,61 @@ front of same-coloured leaves, so ivy stays clear of the logo; wood
 grain needs stitchTiles or wide buttons show seams. The browser suites
 still hard-code September/October 2026 poll dates; they pass because
 start dates may lie in the past, but update them when that changes.
+
+### 29. Rename to MeepleTime (added 17 Dec 2026 on Adam's request)
+
+Status: in review (17 Dec 2026). Adam: "name meppletime is a mistake, i
+wanted to name it meepletime ... lay out a plan how to do it without
+hurting the app and current seo". Plan with the facts behind it:
+projects/meppletime/rename-meepletime/PLAN.md (outside the repo).
+
+- New domain meepletime.today: www for the website, app for the app.
+- Every visible name, URL, canonical, hreflang, JSON-LD id, the
+  sitemap, llms.txt, OG image, PWA name and wordmark use MeepleTime.
+- The JSON-LD keeps "MeppleTime" as alternateName, the website has
+  FAQ 11 on the spelling, and llms.txt names the former spelling and
+  says it is not the Meepletime playtest timer.
+- Internal identifiers stay on purpose, so no browser state breaks:
+  - browser storage keys (`meppletime-pending-transfer`,
+    `meppletime-v2-request:`)
+  - the emulator project `demo-meppletime-local`
+  - `MEPPLE_EMULATORS`
+  - the Vercel project names
+- Overlap: app.meppletime.today keeps serving existing poll links
+  (src/legacyHost.js):
+  - It shows a notice. Guests are told to sign in, so their polls move
+    with them through the existing transfer.
+  - Its start page lists the user's polls, and new polls are created
+    only on the new address.
+  - The server origin allowlist and analytics accept both hosts.
+- The production build gate now requires app.meepletime.today among
+  Firebase's authorized domains.
+- Switch steps (Adam with Claude):
+  1. Vercel domains.
+  2. Firebase authorized domain.
+  3. reCAPTCHA key domains: without them, App Check fails on the new
+     host.
+  4. Search Console Change of Address and Bing Site Move after the
+     website's 308 redirect.
+- The old app address redirects (308, path kept) only once no poll
+  created there is still open: not before 16 Jan 2027 (open polls on
+  17 Dec end 31 Dec and 15 Jan; both organizers are guests). Calendar
+  reminder for 18 Jan 2027. Then remove the old host from the code.
+- Keep meppletime.today renewed for at least 2 to 3 years.
+
+### 30. Finalize nudges and a split headline (added 17 Dec 2026 on Adam's request)
+
+Status: not started (after feature 29). Finding on 17 Dec 2026: only 2
+of 52 polls ever got a date picked; of the 6 polls with 3+ voters, 4
+never did. Organizers likely agree in chat and never press Finalize.
+Adam's decisions:
+
+1. Make Finalize easy to find once voting ends.
+2. Prompt the organizer to pick the date after the deadline (or when
+   the dates have passed).
+3. Do not merge the numbers. The stats page tracks two separate
+   figures, "date picked" and "dates passed with votes but no date
+   picked", over time, to see whether the changes work in real life.
 
 ## Rejected features (do not build unless Adam changes his mind)
 
@@ -1731,3 +1793,6 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
 - 17 Dec 2026: feature 28 marked done (live since 1 Dec, hotfix #19);
   feature 26 (usage stats page, app visit counting, popular games)
   in review.
+- 17 Dec 2026: feature 26 done (live, real data seen); feature 29
+  (rename to MeepleTime) in review; feature 30 (finalize nudges and a
+  split headline) added.

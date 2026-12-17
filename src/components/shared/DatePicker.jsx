@@ -41,7 +41,7 @@ function Chevron({ dir }) {
 }
 
 /**
- * MeppleTime date (or date + time) picker.
+ * MeepleTime date (or date + time) picker.
  * @param {'date'|'datetime'} mode
  * @param {string} min optional earliest selectable day, 'yyyy-MM-dd'
  * @param {string[]} exclude 'yyyy-MM-dd' days that cannot be picked

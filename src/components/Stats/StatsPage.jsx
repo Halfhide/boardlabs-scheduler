@@ -101,10 +101,10 @@ function StatsReport({ report, refreshing, stale, onRefresh }) {
   const { t } = useTranslation();
   const f = useFormat();
   // Named only once access is confirmed; a refused visitor keeps the
-  // plain "MeppleTime" title of any unknown address
+  // plain "MeepleTime" title of any unknown address
   useEffect(() => {
     document.title = t('statsDocTitle');
-    return () => { document.title = 'MeppleTime'; };
+    return () => { document.title = 'MeepleTime'; };
   }, [t]);
   const { totals, now, weeks, games } = report;
   const thisWeek = weeks.at(-1);

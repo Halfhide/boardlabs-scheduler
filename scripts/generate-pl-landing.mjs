@@ -60,8 +60,8 @@ const html = await page.evaluate(() => {
     const el = document.head.querySelector(sel);
     if (el) el.setAttribute(attr, value);
   };
-  setAttr('link[rel="canonical"]', 'href', 'https://www.meppletime.today/pl/');
-  setAttr('meta[property="og:url"]', 'content', 'https://www.meppletime.today/pl/');
+  setAttr('link[rel="canonical"]', 'href', 'https://www.meepletime.today/pl/');
+  setAttr('meta[property="og:url"]', 'content', 'https://www.meepletime.today/pl/');
   setAttr('meta[property="og:locale"]', 'content', 'pl_PL');
   setAttr('meta[property="og:locale:alternate"]', 'content', 'en_US');
   setAttr('meta[property="og:title"]', 'content', pl.docTitle);
@@ -71,7 +71,7 @@ const html = await page.evaluate(() => {
 
   // Language handoff: app-bound links carry the page's language so
   // the app (a separate origin with its own storage) opens in it
-  document.querySelectorAll('a[href*="app.meppletime.today"]').forEach((a) => {
+  document.querySelectorAll('a[href*="app.meepletime.today"]').forEach((a) => {
     a.setAttribute('href', a.getAttribute('href').replace('lang=en', 'lang=pl'));
   });
 
@@ -83,7 +83,7 @@ const html = await page.evaluate(() => {
   const ldBlocks = document.head.querySelectorAll('script[type="application/ld+json"]');
   const graph = JSON.parse(ldBlocks[0].textContent);
   const app = graph['@graph'].find((node) => node['@type'] === 'WebApplication');
-  app.url = 'https://www.meppletime.today/pl/';
+  app.url = 'https://www.meepletime.today/pl/';
   app.inLanguage = ['pl', 'en'];
   app.description = pl.docDesc;
   app.featureList = pl.schemaFeatures;
