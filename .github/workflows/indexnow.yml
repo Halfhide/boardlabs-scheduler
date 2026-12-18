@@ -1,0 +1,35 @@
+name: IndexNow
+
+# When the website (Vercel project meppletime-landing) reaches production,
+# tell Bing and the other IndexNow engines which pages changed
+# (feature 31, scripts/indexnow.mjs). Never blocks a merge or a deploy:
+# it runs after the deploy and only reports.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page in the sitemap, not only the changed ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production') &&
+       contains(github.event.deployment.environment, 'meppletime-landing'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Ping IndexNow with the changed pages
+        run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}

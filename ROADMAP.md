@@ -67,6 +67,10 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 28 | Ivy, website + app  | 7     | done        |
 | 29 | Rename to MeepleTime | 7    | done        |
 | 30 | Finalize nudges + stats split | 7 | not started |
+| 31 | SEO tech batch      | 7     | in review   |
+| 32 | Voter link + poll link previews | 7 | not started |
+| 33 | Competitor comparison pages | 7 | not started |
+| 34 | Guides: RPG sessions, regular group | 7 | not started |
 
 ## Phase 1: Poll lifecycle (foundations)
 
@@ -1461,12 +1465,65 @@ Adam's decisions:
    figures, "date picked" and "dates passed with votes but no date
    picked", over time, to see whether the changes work in real life.
 
+### 31. SEO tech batch (added 18 Dec 2026 on Adam's request)
+
+Status: in review (18 Dec 2026). Adam chose features 31 to 34 from the
+17 Dec SEO/GEO audit (projects/meppletime/seo-geo-audit-2026-12-17/
+AUDIT.md, outside the repo). This one covers its section 6 and the
+IndexNow item from section 5:
+- IndexNow: public key file `landing/<key>.txt`;
+  `scripts/indexnow.mjs` sends the sitemap URLs whose lastmod is
+  within the last 3 days; `.github/workflows/indexnow.yml` runs it
+  after every successful production deployment of meppletime-landing
+  (Vercel reports deployments to GitHub), or by hand with an option to
+  send every page. Google does not use IndexNow; Bing and others do.
+- Metric-matched fallback fonts: local Arial with size-adjust and
+  ascent/descent overrides measured against Figtree, Baloo 2 and
+  Caprasimo, so the font swap cannot reflow text. Lighthouse showed
+  CLS 0.109 once on 17 Nov; on 18 Dec it was 0 in three runs both
+  locally and on production, so this is a safeguard.
+- Landing screenshots: srcset with 480/800 px (heatmap) and 640/1040 px
+  (matrix, games) versions from `scripts/convert-shots-webp.mjs`. A 1x
+  desktop now loads about 25 KB for the three instead of 88 KB.
+- App: `/sitemap.xml` returns 404 instead of the app shell (excluded
+  from the SPA rewrite).
+- Left as is: http to https is Vercel's own first hop, and unknown
+  website URLs get a trailing-slash redirect before the 404.
+
+### 32. Voter link and poll link previews (added 18 Dec 2026 on Adam's request)
+
+Status: not started. Adam chose it on 18 Dec 2026 and said the poll
+title may appear in chat previews. This deliberately reverses the
+"OG tags" part of the 15 Jul 2026 rejection below, for poll links only.
+- Poll pages: a light "Plan your own game night" link to the website,
+  because every voter is a potential organizer.
+- Server-rendered Open Graph and Twitter tags for `/poll/<id>` on the
+  app, so a pasted link previews as the poll title plus MeepleTime.
+  Poll pages stay noindex.
+
+### 33. Competitor comparison pages (added 18 Dec 2026 on Adam's request)
+
+Status: not started. Extend the Doodle-alternative guide with the tools
+ChatGPT recommends today (EventMoot, Can We Play?, Framadate,
+When2meet), and add head-to-head pages against Rallly and EventMoot,
+EN and PL. Every claim from the vendor's own pages, dated; say
+honestly where each tool is better.
+
+### 34. Guides: tabletop RPG sessions and a regular game group (added 18 Dec 2026 on Adam's request)
+
+Status: not started. Two new guides, EN and PL: scheduling a tabletop
+RPG (D&D) session, and running a recurring weekly or monthly game
+group. Answer-first summary, FAQ JSON-LD only for real questions,
+links to and from the related guides.
+
 ## Rejected features (do not build unless Adam changes his mind)
 
 - Time slots (time-of-day options): rejected 15 Jul 2026.
 - Calendar export (.ics / Google Calendar): rejected 15 Jul 2026.
 - Richer share options (QR, WhatsApp buttons, OG tags): rejected
   15 Jul 2026.
+  Exception: per-poll link previews (OG tags on poll links) were
+  chosen by Adam on 18 Dec 2026 as feature 32.
 - Dark mode: rejected 15 Jul 2026.
 - Dashboard as the main view: rejected 29 Jul 2026. Link-first app,
   few active polls per user, homepage list already covers the need;
@@ -1813,3 +1870,5 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
 - 18 Dec 2026: feature 29 (rename to MeepleTime) done: new domain
   live, old website redirected, Search Console Change of Address and
   Bing submitted. The old app address stays until after 16 Jan 2027.
+- 18 Dec 2026: features 31 to 34 added from the 17 Dec SEO/GEO audit
+  (Adam chose all four); feature 31 (SEO tech batch) in review.

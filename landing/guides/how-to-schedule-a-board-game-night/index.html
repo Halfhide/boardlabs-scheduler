@@ -228,6 +228,25 @@
   src: url(/assets/fonts/figtree-latin-700-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+/* Metric-matched fallbacks (feature 31): local Arial sized like each
+   web font (measured 18 Dec 2026), so text keeps its line breaks when
+   the real font swaps in and the page does not shift */
+@font-face {
+  font-family: 'Figtree Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 100.25%; ascent-override: 94.77%; descent-override: 24.94%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Baloo 2 Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 93.24%; ascent-override: 115.83%; descent-override: 55.77%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Caprasimo Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 114.46%; ascent-override: 80.38%; descent-override: 20.09%; line-gap-override: 0%;
+}
 
     /* Organic design system tokens (see the app's src/index.css) */
     :root {
@@ -263,9 +282,9 @@
       --shadow-lg: 0 12px 32px rgb(46 43 37 / 0.22);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --font-heading: "Baloo 2", system-ui, sans-serif;
-      --font-logo: "Caprasimo", system-ui, sans-serif;
-      --font-body: "Figtree", system-ui, sans-serif;
+      --font-heading: "Baloo 2", "Baloo 2 Fallback", system-ui, sans-serif;
+      --font-logo: "Caprasimo", "Caprasimo Fallback", system-ui, sans-serif;
+      --font-body: "Figtree", "Figtree Fallback", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
