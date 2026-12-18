@@ -194,6 +194,235 @@ export const GUIDES = [
     }
   },
   {
+    id: 'choose',
+    published: '2026-11-17',
+    updated: '2026-12-17',
+    en: {
+      slug: 'how-to-choose-a-board-game-as-a-group',
+      title: 'How to Choose a Board Game to Play as a Group | MeepleTime',
+      description: 'Pick the game for game night without a long debate: filter by player count and time, collect suggestions, then vote for everything you would enjoy.',
+      h1: 'How to choose what to play at game night',
+      cardTitle: 'How to choose what to play',
+      cardBody: 'Filter by player count, let everyone suggest, then vote without hurt feelings.',
+      about: ['Board games', 'Approval voting', 'Board game night'],
+      lead: 'Filter first, then vote. Start from the games that fit the number of people coming and the time you have, ask each person for one or two suggestions, and let everyone vote for every game they would happily play instead of just one favorite. Settle a tie with the shorter game, or let whoever teaches it decide.',
+      body: `
+<p>Choosing the game can take longer than scheduling the night. The person with the biggest collection lists twenty titles, the newcomer has heard of none of them, and the loudest voice wins. A short, fair process saves the time and gives everyone a say.</p>
+<h2>1. Start from the player count</h2>
+<p>The number on the box is the range a game supports, not the range where it plays best. For a second opinion, look the game up on BoardGameGeek, where players vote on the best and recommended player counts. Keep only the games that work well for the number of people who are actually coming.</p>
+<h2>2. Fit the time and the energy</h2>
+<p>A weeknight after work suits something that plays in 60 to 90 minutes. A long weekend afternoon can take a heavy strategy game. Count the rules explanation too: a new, complex game can spend half an hour on the teach before anyone takes a turn.</p>
+<h2>3. Think about the newest player</h2>
+<p>If someone is new to modern board games, pick something with a short teach and simple turns, so they spend the evening playing instead of catching up. Cooperative games are another good option for mixed groups, because the whole table works through the rules together.</p>
+<h2>4. Let everyone suggest, within limits</h2>
+<p>Ask each person for one or two suggestions. That keeps the list short enough to vote on, gives quieter players a say, and stops one collection from taking over the evening. Whoever owns a game should confirm they can bring it and are happy to teach it.</p>
+<h2>5. Vote for everything you would enjoy</h2>
+<p>When each person can vote for only one game, the votes split between favorites and someone ends up playing a game they dislike. Let everyone vote for every suggestion they would be glad to play. This is called approval voting: the winner is the game the most people are happy with, which matters more on game night than the game one person loves most.</p>
+<h2>6. Break ties fairly</h2>
+<ul>
+<li>Play the shorter game first, and the other one if there is time.</li>
+<li>Let the person who will teach the game decide.</li>
+<li>Give the pick to whoever chose least recently.</li>
+</ul>
+<h2>7. Take turns picking in a regular group</h2>
+<p>Groups that meet often can skip the vote now and then and take turns choosing. It spreads the teaching load, brings new games to the table, and gives everyone a night that feels like theirs.</p>
+<h2>Doing it with MeepleTime</h2>
+<p>In a MeepleTime poll, anyone can suggest games with live BoardGameGeek search, so the right title and its link come up as you type. Everyone can vote for as many suggestions as they like, which is approval voting without having to explain it. The game with the most votes appears next to the winning date; if two games tie, the one suggested first leads. The minimum and maximum player count you set when creating the poll shows which dates have enough players. Planning the date as well? See <a href="{{guide:schedule}}">how to schedule a board game night</a>.</p>
+`
+    },
+    pl: {
+      slug: 'jak-wybrac-gre-na-wieczor-planszowkowy',
+      title: 'Jak wybrać grę na wieczór planszówkowy | MeepleTime',
+      description: 'Jak wybrać grę bez długiej dyskusji: odsiej tytuły po liczbie graczy i czasie, zbierz propozycje, a potem głosujcie na wszystko, w co chętnie zagracie.',
+      h1: 'Jak wybrać grę na wieczór planszówkowy',
+      cardTitle: 'Jak wybrać grę na wieczór',
+      cardBody: 'Odsiej po liczbie graczy, zbierz propozycje i zagłosujcie tak, żeby nikt nie czuł się pominięty.',
+      about: ['Gry planszowe', 'Głosowanie aprobujące', 'Wieczór planszówkowy'],
+      lead: 'Najpierw odsiej, potem głosuj. Zacznij od gier, które pasują do liczby osób i czasu, jakim dysponujecie, poproś każdego o jedną lub dwie propozycje i niech wszyscy głosują na każdą grę, w którą chętnie zagrają, a nie tylko na ulubioną. Remis rozstrzygnij krótszą grą albo decyzją osoby, która będzie tłumaczyć zasady.',
+      body: `
+<p>Wybór gry potrafi trwać dłużej niż ustalenie terminu. Właściciel największej kolekcji wymienia dwadzieścia tytułów, nowa osoba nie zna żadnego, a wygrywa ten, kto mówi najgłośniej. Krótki, uczciwy sposób wyboru oszczędza czas i daje głos każdemu.</p>
+<h2>1. Zacznij od liczby graczy</h2>
+<p>Liczba na pudełku to zakres, który gra obsługuje, a nie ten, w którym działa najlepiej. Warto zajrzeć na stronę gry w serwisie BoardGameGeek, gdzie gracze głosują, przy ilu osobach gra jest najlepsza, a przy ilu polecana. Zostaw tylko gry, które dobrze działają przy liczbie osób, które naprawdę przyjdą.</p>
+<h2>2. Dopasuj grę do czasu i energii</h2>
+<p>Wieczór w tygodniu, po pracy, sprzyja grom na 60 do 90 minut. Długie weekendowe popołudnie zniesie ciężką strategię. Policz też tłumaczenie zasad: nowa, złożona gra potrafi zająć pół godziny, zanim ktokolwiek wykona pierwszy ruch.</p>
+<h2>3. Pomyśl o najmniej doświadczonej osobie</h2>
+<p>Jeśli ktoś dopiero poznaje nowoczesne planszówki, wybierz grę z krótkim wprowadzeniem i prostą turą, żeby ta osoba spędziła wieczór na graniu, a nie na nadrabianiu zasad. Dobrze sprawdzają się też gry kooperacyjne, bo cały stół poznaje reguły razem.</p>
+<h2>4. Niech każdy coś zaproponuje, z umiarem</h2>
+<p>Poproś każdego o jedną lub dwie propozycje. Lista pozostaje na tyle krótka, że da się nad nią głosować, cichsze osoby też mają głos, a jedna kolekcja nie przejmuje całego wieczoru. Osoba, która ma daną grę, powinna potwierdzić, że ją przyniesie i chętnie wytłumaczy zasady.</p>
+<h2>5. Głosujcie na wszystko, w co chętnie zagracie</h2>
+<p>Gdy każdy może zagłosować tylko na jedną grę, głosy rozpraszają się między ulubione tytuły i ktoś kończy wieczór przy grze, której nie lubi. Pozwólcie każdemu głosować na wszystkie propozycje, w które chętnie zagra. To tak zwane głosowanie aprobujące: wygrywa gra, która odpowiada największej liczbie osób, a na wieczorze planszówkowym to ważniejsze niż czyjś absolutny faworyt.</p>
+<h2>6. Rozstrzygajcie remisy uczciwie</h2>
+<ul>
+<li>Zagrajcie najpierw w krótszą grę, a w drugą, jeśli starczy czasu.</li>
+<li>Niech zdecyduje osoba, która będzie tłumaczyć zasady.</li>
+<li>Oddajcie wybór temu, kto wybierał najdawniej.</li>
+</ul>
+<h2>7. W stałej ekipie wybierajcie po kolei</h2>
+<p>Grupy, które spotykają się często, mogą czasem pominąć głosowanie i wybierać grę po kolei. Tłumaczenie zasad rozkłada się na więcej osób, na stół trafiają nowe tytuły, a każdy ma swój wieczór.</p>
+<h2>Jak zrobić to w MeepleTime</h2>
+<p>W ankiecie MeepleTime każdy może proponować gry z wyszukiwarką BoardGameGeek, więc właściwy tytuł i link do niego pojawiają się już podczas pisania. Każdy może zagłosować na dowolnie wiele propozycji, czyli głosowanie aprobujące działa samo, bez tłumaczenia. Gra z największą liczbą głosów pojawia się obok zwycięskiego terminu, a przy remisie prowadzi ta zaproponowana wcześniej. Minimalna i maksymalna liczba graczy, ustawiona przy tworzeniu ankiety, pokazuje, w które dni zbierze się komplet. Ustalasz też termin? Zobacz, <a href="{{guide:schedule}}">jak umówić się na planszówki</a>.</p>
+`
+    }
+  },
+  {
+    id: 'regular',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    en: {
+      slug: 'how-to-run-a-regular-game-night',
+      title: 'How to Run a Regular Board Game Group | MeepleTime',
+      description: 'Keep a weekly or monthly game night going: a fixed slot or a quick poll, a minimum number of players, a host rotation, games chosen ahead and room for new people.',
+      h1: 'How to run a regular board game group',
+      cardTitle: 'How to run a regular game group',
+      cardBody: 'Fixed slot or quick poll, hosting, games and newcomers.',
+      about: ['Board game group', 'Board game night', 'Group scheduling'],
+      lead: 'Choose a rhythm the group can keep: a fixed slot such as the first Friday of the month, or a quick poll for every meeting. Agree on a minimum number of players so a night goes ahead without endless checking, rotate the host, let people vote on the games in advance, and book the next date before everyone leaves.',
+      body: `
+<p>One great game night is easy. Keeping a group meeting every week or every month for a year is a different skill: the enthusiasm of the first evenings fades, people get busy, and the organizer slowly turns into a full-time reminder service. A regular group lasts when meeting is the default and organizing it takes little effort.</p>
+<h2>Pick a rhythm: a fixed slot or a quick poll</h2>
+<p>There are two ways to keep the dates coming, and both work:</p>
+<ul>
+<li><strong>A fixed slot</strong>, such as every Thursday or the first Friday of the month. People plan around it and nobody has to ask. It suits groups whose members have predictable weeks.</li>
+<li><strong>A quick poll for each meeting</strong>, with three to five dates in the coming weeks. It suits groups with shift work, travel or young children, where no single evening works every time.</li>
+</ul>
+<p>Many groups combine them: a fixed slot by default, and a poll only when the slot does not work.</p>
+<h2>Set a minimum number of players</h2>
+<p>Decide how many people make a game night worth it, often three or four. If enough people say yes, the night happens, even if others cannot come. Without that rule, every evening hangs on the last person to answer.</p>
+<h2>Share the hosting</h2>
+<p>When the same person always hosts, the group depends on them. Rotate the host if your homes allow it, or meet in a board game café or club now and then. Agree on simple customs too, such as everyone bringing a snack, so hosting stays light.</p>
+<h2>Choose the games ahead of time</h2>
+<p>Deciding what to play at the table eats into playing time. Let everyone suggest one or two titles before the meeting and vote, so whoever owns the game can bring it and someone can learn the rules. Our guide on <a href="{{guide:choose}}">choosing a game as a group</a> shows a quick way to do it.</p>
+<h2>Keep the size manageable</h2>
+<p>A growing group is good news, until eight people turn up for a game for four. Know your maximum: past five or six players, plan two tables or switch to a game that plays well with more people. A maximum in your poll shows early when a date is getting full.</p>
+<h2>Make room for new people</h2>
+<p>Groups stay alive when new people join. Let regulars bring a friend now and then, and keep a few games that are easy to teach for those evenings. A newcomer who enjoys the first night is likely to come back.</p>
+<h2>Keep one place for the plan</h2>
+<p>Let the chat be for chatter and keep the plan in one link: the date, the game and who is coming. Anyone who missed fifty messages can open it and know what is happening.</p>
+<h2>Book the next date at the table</h2>
+<p>The end of a good evening is the easiest moment to plan the next one. Open the next poll before people leave, or confirm the next fixed slot out loud. Our guide on <a href="{{guide:schedule}}">scheduling a board game night</a> covers the steps of a single poll in detail.</p>
+<h2>Doing it with MeepleTime</h2>
+<p>For each meeting, create a poll with a few dates, set the minimum and maximum number of players, and share one link in the group chat. Friends answer yes, maybe or no without an account, can mention players they bring along, and suggest games with BoardGameGeek search. Each date shows whether enough people can come, and when you lock the night, everyone sees the date, the game and who is coming. Signing in is optional and keeps your polls together across devices. It is free and has no ads.</p>
+`
+    },
+    pl: {
+      slug: 'jak-prowadzic-stala-grupe-planszowkowa',
+      title: 'Jak prowadzić stałą grupę planszówkową | MeepleTime',
+      description: 'Jak utrzymać cotygodniowe albo comiesięczne granie: stały termin albo szybka ankieta, minimalna liczba graczy, gospodarze na zmianę, gry wybrane wcześniej i nowe osoby.',
+      h1: 'Jak prowadzić stałą grupę planszówkową',
+      cardTitle: 'Jak prowadzić stałą grupę',
+      cardBody: 'Stały termin albo ankieta, gospodarze, gry i nowe osoby.',
+      about: ['Grupa planszówkowa', 'Wieczór planszówkowy', 'Ustalanie terminu'],
+      lead: 'Wybierzcie rytm, który grupa utrzyma: stały termin, na przykład pierwszy piątek miesiąca, albo szybką ankietę przed każdym spotkaniem. Ustalcie minimalną liczbę graczy, żeby wieczór dochodził do skutku bez ciągłego dopytywania, zmieniajcie gospodarza, głosujcie na gry z wyprzedzeniem i umawiajcie kolejny termin, zanim się rozejdziecie.',
+      body: `
+<p>Jeden udany wieczór z planszówkami to nic trudnego. Utrzymanie grupy, która przez rok spotyka się co tydzień albo co miesiąc, to zupełnie inna umiejętność: zapał pierwszych wieczorów słabnie, ludzie mają coraz więcej zajęć, a organizator powoli zamienia się w etatowego przypominacza. Stała grupa przetrwa, gdy spotkanie jest czymś oczywistym, a jego organizacja zajmuje niewiele czasu.</p>
+<h2>Wybierzcie rytm: stały termin albo szybka ankieta</h2>
+<p>Są dwa sposoby na to, żeby kolejne terminy pojawiały się same, i oba działają:</p>
+<ul>
+<li><strong>Stały termin</strong>, na przykład każdy czwartek albo pierwszy piątek miesiąca. Ludzie planują pod niego resztę tygodnia i nikt nie musi pytać. Sprawdza się w grupach, w których wszyscy mają przewidywalny rytm tygodnia.</li>
+<li><strong>Szybka ankieta przed każdym spotkaniem</strong>, z trzema do pięciu datami w najbliższych tygodniach. Sprawdza się, gdy ktoś pracuje na zmiany, dużo podróżuje albo ma małe dzieci i żaden wieczór nie pasuje za każdym razem.</li>
+</ul>
+<p>Wiele grup łączy oba sposoby: domyślnie spotyka się w stałym terminie, a ankietę robi tylko wtedy, gdy on nie pasuje.</p>
+<h2>Ustalcie minimalną liczbę graczy</h2>
+<p>Zdecydujcie, od ilu osób wieczór ma sens, zwykle od trzech albo czterech. Jeśli tyle osób odpowie „tak”, gracie, nawet gdy reszta nie może. Bez takiej zasady każdy wieczór czeka na ostatnią osobę, która jeszcze nie odpisała.</p>
+<h2>Dzielcie się rolą gospodarza</h2>
+<p>Gdy zawsze gości ta sama osoba, cała grupa od niej zależy. Zmieniajcie gospodarza, jeśli wasze mieszkania na to pozwalają, albo od czasu do czasu spotykajcie się w kawiarni lub klubie z planszówkami. Ustalcie też proste zwyczaje, na przykład że każdy przynosi coś do przegryzienia, żeby rola gospodarza nie była obciążeniem.</p>
+<h2>Wybierajcie gry z wyprzedzeniem</h2>
+<p>Ustalanie przy stole, w co gramy, zjada czas na granie. Niech każdy przed spotkaniem zaproponuje jeden albo dwa tytuły, a potem zagłosujcie, żeby właściciel gry mógł ją przynieść, a ktoś zdążył poznać zasady. Szybki sposób opisujemy w poradniku <a href="{{guide:choose}}">jak wybrać grę na wieczór planszówkowy</a>.</p>
+<h2>Pilnujcie liczebności</h2>
+<p>Rosnąca grupa to dobra wiadomość, dopóki na grę dla czterech osób nie przyjdzie osiem. Znajcie swoje maksimum: powyżej pięciu, sześciu osób zaplanujcie dwa stoły albo wybierzcie grę, która dobrze działa w większym gronie. Maksymalna liczba graczy w ankiecie wcześnie pokazuje, że termin się zapełnia.</p>
+<h2>Zostawcie miejsce dla nowych osób</h2>
+<p>Grupy żyją dzięki nowym osobom. Pozwólcie stałym bywalcom czasem przyprowadzić znajomego i miejcie na takie wieczory kilka gier, które łatwo wytłumaczyć. Ktoś, komu spodoba się pierwszy wieczór, zwykle wraca.</p>
+<h2>Trzymajcie plan w jednym miejscu</h2>
+<p>Niech czat służy do rozmów, a plan wisi pod jednym linkiem: data, gra i kto przyjdzie. Każdy, kto przegapił pięćdziesiąt wiadomości, otwiera go i od razu wie, co się dzieje.</p>
+<h2>Umawiajcie kolejny termin przy stole</h2>
+<p>Koniec udanego wieczoru to najłatwiejszy moment, żeby zaplanować następny. Otwórzcie kolejną ankietę, zanim się rozejdziecie, albo głośno potwierdźcie najbliższy stały termin. Kolejne kroki pojedynczej ankiety opisujemy szczegółowo w poradniku <a href="{{guide:schedule}}">jak umówić się na planszówki</a>.</p>
+<h2>Jak to zrobić w MeepleTime</h2>
+<p>Przed każdym spotkaniem utwórz ankietę z kilkoma datami, ustaw minimalną i maksymalną liczbę graczy i udostępnij jeden link na czacie grupy. Znajomi odpowiadają tak, może albo nie bez zakładania konta, mogą doliczyć osoby, które przyprowadzą, i proponować gry z wyszukiwarką BoardGameGeek. Przy każdej dacie widać, czy zbierze się wystarczająco dużo osób, a po zatwierdzeniu terminu wszyscy widzą datę, grę i skład. Logowanie jest opcjonalne i pozwala mieć swoje ankiety w jednym miejscu na różnych urządzeniach. MeepleTime jest darmowy i bez reklam.</p>
+`
+    }
+  },
+  {
+    id: 'rpg',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    en: {
+      slug: 'how-to-schedule-a-dnd-session',
+      title: 'How to Schedule a D&D Session with Your Group | MeepleTime',
+      description: 'Get a tabletop RPG session on the calendar: agree on a quorum, offer a few evenings in one poll, set a deadline and plan for the night a player cannot come.',
+      h1: 'How to schedule a D&D session (or any tabletop RPG)',
+      cardTitle: 'How to schedule a D&D session',
+      cardBody: 'A quorum, a few evenings and a plan for missing players.',
+      about: ['Dungeons and Dragons', 'Tabletop role-playing game', 'Group scheduling'],
+      lead: 'Agree on a quorum first, for example the game master plus three of the five players. Then offer three to five evenings in one poll, ask for yes, maybe or no and give the group 48 hours. Pick the first evening that meets the quorum, lock it, and book the next session before everyone leaves the table.',
+      body: `
+<p>More campaigns end because nobody can find a free evening than because of a bad dice roll. A role-playing group has a harder job than a board game night: the same people need to come back again and again, the story depends on who is there, and one missing player can stall a whole session. A few agreements made in advance take most of the pain out of it.</p>
+<h2>1. Agree on a quorum</h2>
+<p>Decide together how many people you need to play. A common rule is the game master plus a majority of the players, so a group of five plays when three can come. Agree on it once, at the start of the campaign, and you will not have to argue about it every time someone cancels.</p>
+<h2>2. Say how long a session runs</h2>
+<p>People commit more easily when they know what they are saying yes to. State the start time and roughly when you finish, for example 7 to 10 in the evening. If some sessions will be longer, such as a finale, say so in the poll.</p>
+<h2>3. Offer a few concrete evenings</h2>
+<p>"When is everyone free?" produces vague answers. Offer three to five specific evenings within the next two or three weeks, and include a weekend option if anyone works late on weekdays. Leave out any evening the game master cannot run.</p>
+<h2>4. Ask for yes, maybe or no, with a deadline</h2>
+<p>A maybe shows you which evenings are fragile, which matters more for an RPG than for a party game. Give the group a clear cutoff, 48 to 72 hours works well, so the game master has time to prepare once the date is set.</p>
+<h2>5. Pick the date that meets the quorum</h2>
+<p>Choose the earliest evening where the quorum is met with yes answers alone, and treat maybes as a bonus. If no date reaches the quorum, offer a new set of dates rather than running a session for two players and the game master.</p>
+<h2>6. Plan for the player who cannot come</h2>
+<p>Absences will happen, so decide once how you handle them:</p>
+<ul>
+<li><strong>The character steps aside.</strong> They stay behind, guard the camp or are busy elsewhere, and rejoin next time.</li>
+<li><strong>The group plays the character.</strong> Another player or the game master runs them lightly, without big decisions.</li>
+<li><strong>A side story.</strong> If only part of the group can come, the game master runs a short side quest or a one-shot instead of the main plot.</li>
+</ul>
+<h2>7. Book the next session at the table</h2>
+<p>The best moment to schedule is at the end of a session, while everyone is still there and still excited. Open the next poll before people leave, or agree on a regular slot and only poll when it does not work. Our guide on <a href="{{guide:regular}}">running a regular game group</a> covers both patterns.</p>
+<h2>Session zero and one-shots</h2>
+<p>A new campaign usually starts with a session zero, where the group agrees on tone, characters and house rules. Schedule it like any other session, but aim for everyone to be there, since it shapes the whole campaign. For one-shots and short adventures, the quorum can be looser.</p>
+<h2>Online groups across time zones</h2>
+<p>If your group plays online and lives in different time zones, you need polls with specific hours, shown in each player's own time zone. MeepleTime offers whole evenings, not time slots, so for that case a tool with time zones fits better; our page on <a href="{{guide:vsrallly}}">MeepleTime vs Rallly</a> explains the difference.</p>
+<h2>Doing it with MeepleTime</h2>
+<p>Create a poll with your candidate evenings and set the minimum number of players to your quorum and the maximum to the size of your table. Add a voting deadline if you like, then share the link in your group chat. Players answer yes, maybe or no without an account, and each date shows whether enough people can come. If you are choosing between one-shots or systems, add them as suggestions; titles that are not on BoardGameGeek can be typed in freely. When you lock the date, everyone sees the session and who is coming. It is free and has no ads.</p>
+`
+    },
+    pl: {
+      slug: 'jak-umowic-sesje-rpg',
+      title: 'Jak umówić się na sesję RPG z drużyną | MeepleTime',
+      description: 'Jak wpisać sesję RPG do kalendarza: ustalić kworum, zaproponować kilka wieczorów w jednej ankiecie, wyznaczyć termin odpowiedzi i plan na nieobecnego gracza.',
+      h1: 'Jak umówić się na sesję RPG (D&D i nie tylko)',
+      cardTitle: 'Jak umówić się na sesję RPG',
+      cardBody: 'Kworum, kilka wieczorów i plan na nieobecnych graczy.',
+      about: ['Dungeons and Dragons', 'Gra fabularna', 'Ustalanie terminu'],
+      lead: 'Najpierw ustalcie kworum, na przykład mistrz gry i trzech z pięciu graczy. Potem zaproponujcie w jednej ankiecie trzy do pięciu wieczorów, poproście o odpowiedź tak, może albo nie i dajcie drużynie 48 godzin. Wybierzcie pierwszy wieczór, który spełnia kworum, zatwierdźcie go i umówcie kolejną sesję, zanim wszyscy rozejdą się od stołu.',
+      body: `
+<p>Więcej kampanii kończy się dlatego, że nikt nie może znaleźć wolnego wieczoru, niż przez pechowy rzut kością. Drużyna RPG ma trudniejsze zadanie niż ekipa na jeden wieczór planszówek: te same osoby muszą wracać raz za razem, fabuła zależy od tego, kto przyjdzie, a brak jednego gracza potrafi zatrzymać całą sesję. Kilka ustaleń poczynionych z wyprzedzeniem rozwiązuje większość tych problemów.</p>
+<h2>1. Ustalcie kworum</h2>
+<p>Zdecydujcie wspólnie, ile osób musi przyjść, żeby grać. Częsta zasada to mistrz gry plus większość graczy, czyli w pięcioosobowej drużynie gracie, gdy mogą przyjść trzy osoby. Ustalcie to raz, na początku kampanii, a nie będziecie się o to spierać przy każdym odwołaniu.</p>
+<h2>2. Powiedzcie, ile trwa sesja</h2>
+<p>Łatwiej się zadeklarować, gdy wiadomo, na co się zgadza. Podajcie godzinę rozpoczęcia i mniej więcej godzinę końca, na przykład od 19 do 22. Jeśli któraś sesja będzie dłuższa, na przykład finał kampanii, napiszcie o tym w ankiecie.</p>
+<h2>3. Zaproponujcie kilka konkretnych wieczorów</h2>
+<p>Pytanie „kiedy wszyscy macie czas?” daje mgliste odpowiedzi. Zaproponujcie trzy do pięciu konkretnych wieczorów w ciągu najbliższych dwóch, trzech tygodni i dodajcie jakiś weekend, jeśli ktoś w tygodniu pracuje do późna. Pomińcie wieczory, w które mistrz gry nie może poprowadzić sesji.</p>
+<h2>4. Pytajcie o tak, może albo nie, z terminem odpowiedzi</h2>
+<p>Odpowiedź „może” pokazuje, które wieczory są niepewne, a przy RPG ma to większe znaczenie niż przy grze imprezowej. Wyznaczcie jasny termin odpowiedzi, sprawdza się 48 do 72 godzin, żeby mistrz gry miał czas się przygotować, gdy data będzie już znana.</p>
+<h2>5. Wybierzcie datę, która spełnia kworum</h2>
+<p>Wybierzcie najwcześniejszy wieczór, w którym kworum zbiera się z samych odpowiedzi „tak”, a „może” traktujcie jako bonus. Jeśli żadna data nie osiąga kworum, zaproponujcie nowy zestaw dat, zamiast prowadzić sesję dla dwóch graczy i mistrza gry.</p>
+<h2>6. Miejcie plan na nieobecnego gracza</h2>
+<p>Nieobecności się zdarzą, więc raz ustalcie, jak sobie z nimi radzicie:</p>
+<ul>
+<li><strong>Postać schodzi na bok.</strong> Zostaje w obozie, pilnuje tyłów albo ma własne sprawy i dołącza przy następnej sesji.</li>
+<li><strong>Drużyna prowadzi postać.</strong> Inny gracz albo mistrz gry prowadzi ją oszczędnie, bez ważnych decyzji.</li>
+<li><strong>Wątek poboczny.</strong> Jeśli przyjdzie tylko część drużyny, mistrz gry prowadzi krótką misję poboczną albo jednostrzał zamiast głównej fabuły.</li>
+</ul>
+<h2>7. Umówcie kolejną sesję przy stole</h2>
+<p>Najlepszy moment na ustalenie terminu to koniec sesji, kiedy wszyscy są jeszcze na miejscu i w dobrym nastroju. Otwórzcie kolejną ankietę, zanim się rozejdziecie, albo umówcie się na stały termin i róbcie ankietę tylko wtedy, gdy nie pasuje. Oba sposoby opisujemy w poradniku <a href="{{guide:regular}}">jak prowadzić stałą grupę planszówkową</a>.</p>
+<h2>Sesja zero i jednostrzały</h2>
+<p>Nowa kampania zwykle zaczyna się od sesji zero, na której drużyna ustala klimat, postaci i zasady domowe. Umawiajcie ją jak każdą inną sesję, ale postarajcie się, żeby byli wszyscy, bo ona kształtuje całą kampanię. Przy jednostrzałach i krótkich przygodach kworum może być luźniejsze.</p>
+<h2>Drużyny online w różnych strefach czasowych</h2>
+<p>Jeśli gracie online, a gracze mieszkają w różnych strefach czasowych, potrzebujecie ankiety z konkretnymi godzinami, pokazywanymi każdemu w jego strefie. MeepleTime proponuje całe wieczory, a nie przedziały godzin, więc w takiej sytuacji lepiej sprawdzi się narzędzie ze strefami czasowymi; różnicę wyjaśniamy w porównaniu <a href="{{guide:vsrallly}}">MeepleTime czy Rallly</a>.</p>
+<h2>Jak to zrobić w MeepleTime</h2>
+<p>Utwórz ankietę z proponowanymi wieczorami, ustaw minimalną liczbę graczy na wasze kworum, a maksymalną na liczbę miejsc przy stole. Jeśli chcesz, dodaj termin głosowania, a potem udostępnij link na czacie drużyny. Gracze odpowiadają tak, może albo nie bez zakładania konta, a przy każdej dacie widać, czy zbierze się wystarczająco dużo osób. Jeśli wybieracie między jednostrzałami albo systemami, dodajcie je jako propozycje; tytuły, których nie ma w BoardGameGeek, można wpisać ręcznie. Po zatwierdzeniu terminu wszyscy widzą datę sesji i skład. MeepleTime jest darmowy i bez reklam.</p>
+`
+    }
+  },
+  {
     id: 'doodle',
     published: '2026-11-17',
     updated: '2026-12-18',
@@ -573,77 +802,6 @@ ${sourceList('en', EVENTMOOT_SOURCES)}
 <p>Porównanie z Doodle, Rallly, Framadate, When2meet i ankietami na czacie znajdziesz w tekście <a href="{{guide:doodle}}">Alternatywa dla Doodle do planszówek</a>.</p>
 <h2>Źródła</h2>
 ${sourceList('pl', EVENTMOOT_SOURCES)}
-`
-    }
-  },
-  {
-    id: 'choose',
-    published: '2026-11-17',
-    updated: '2026-12-17',
-    en: {
-      slug: 'how-to-choose-a-board-game-as-a-group',
-      title: 'How to Choose a Board Game to Play as a Group | MeepleTime',
-      description: 'Pick the game for game night without a long debate: filter by player count and time, collect suggestions, then vote for everything you would enjoy.',
-      h1: 'How to choose what to play at game night',
-      cardTitle: 'How to choose what to play',
-      cardBody: 'Filter by player count, let everyone suggest, then vote without hurt feelings.',
-      about: ['Board games', 'Approval voting', 'Board game night'],
-      lead: 'Filter first, then vote. Start from the games that fit the number of people coming and the time you have, ask each person for one or two suggestions, and let everyone vote for every game they would happily play instead of just one favorite. Settle a tie with the shorter game, or let whoever teaches it decide.',
-      body: `
-<p>Choosing the game can take longer than scheduling the night. The person with the biggest collection lists twenty titles, the newcomer has heard of none of them, and the loudest voice wins. A short, fair process saves the time and gives everyone a say.</p>
-<h2>1. Start from the player count</h2>
-<p>The number on the box is the range a game supports, not the range where it plays best. For a second opinion, look the game up on BoardGameGeek, where players vote on the best and recommended player counts. Keep only the games that work well for the number of people who are actually coming.</p>
-<h2>2. Fit the time and the energy</h2>
-<p>A weeknight after work suits something that plays in 60 to 90 minutes. A long weekend afternoon can take a heavy strategy game. Count the rules explanation too: a new, complex game can spend half an hour on the teach before anyone takes a turn.</p>
-<h2>3. Think about the newest player</h2>
-<p>If someone is new to modern board games, pick something with a short teach and simple turns, so they spend the evening playing instead of catching up. Cooperative games are another good option for mixed groups, because the whole table works through the rules together.</p>
-<h2>4. Let everyone suggest, within limits</h2>
-<p>Ask each person for one or two suggestions. That keeps the list short enough to vote on, gives quieter players a say, and stops one collection from taking over the evening. Whoever owns a game should confirm they can bring it and are happy to teach it.</p>
-<h2>5. Vote for everything you would enjoy</h2>
-<p>When each person can vote for only one game, the votes split between favorites and someone ends up playing a game they dislike. Let everyone vote for every suggestion they would be glad to play. This is called approval voting: the winner is the game the most people are happy with, which matters more on game night than the game one person loves most.</p>
-<h2>6. Break ties fairly</h2>
-<ul>
-<li>Play the shorter game first, and the other one if there is time.</li>
-<li>Let the person who will teach the game decide.</li>
-<li>Give the pick to whoever chose least recently.</li>
-</ul>
-<h2>7. Take turns picking in a regular group</h2>
-<p>Groups that meet often can skip the vote now and then and take turns choosing. It spreads the teaching load, brings new games to the table, and gives everyone a night that feels like theirs.</p>
-<h2>Doing it with MeepleTime</h2>
-<p>In a MeepleTime poll, anyone can suggest games with live BoardGameGeek search, so the right title and its link come up as you type. Everyone can vote for as many suggestions as they like, which is approval voting without having to explain it. The game with the most votes appears next to the winning date; if two games tie, the one suggested first leads. The minimum and maximum player count you set when creating the poll shows which dates have enough players. Planning the date as well? See <a href="{{guide:schedule}}">how to schedule a board game night</a>.</p>
-`
-    },
-    pl: {
-      slug: 'jak-wybrac-gre-na-wieczor-planszowkowy',
-      title: 'Jak wybrać grę na wieczór planszówkowy | MeepleTime',
-      description: 'Jak wybrać grę bez długiej dyskusji: odsiej tytuły po liczbie graczy i czasie, zbierz propozycje, a potem głosujcie na wszystko, w co chętnie zagracie.',
-      h1: 'Jak wybrać grę na wieczór planszówkowy',
-      cardTitle: 'Jak wybrać grę na wieczór',
-      cardBody: 'Odsiej po liczbie graczy, zbierz propozycje i zagłosujcie tak, żeby nikt nie czuł się pominięty.',
-      about: ['Gry planszowe', 'Głosowanie aprobujące', 'Wieczór planszówkowy'],
-      lead: 'Najpierw odsiej, potem głosuj. Zacznij od gier, które pasują do liczby osób i czasu, jakim dysponujecie, poproś każdego o jedną lub dwie propozycje i niech wszyscy głosują na każdą grę, w którą chętnie zagrają, a nie tylko na ulubioną. Remis rozstrzygnij krótszą grą albo decyzją osoby, która będzie tłumaczyć zasady.',
-      body: `
-<p>Wybór gry potrafi trwać dłużej niż ustalenie terminu. Właściciel największej kolekcji wymienia dwadzieścia tytułów, nowa osoba nie zna żadnego, a wygrywa ten, kto mówi najgłośniej. Krótki, uczciwy sposób wyboru oszczędza czas i daje głos każdemu.</p>
-<h2>1. Zacznij od liczby graczy</h2>
-<p>Liczba na pudełku to zakres, który gra obsługuje, a nie ten, w którym działa najlepiej. Warto zajrzeć na stronę gry w serwisie BoardGameGeek, gdzie gracze głosują, przy ilu osobach gra jest najlepsza, a przy ilu polecana. Zostaw tylko gry, które dobrze działają przy liczbie osób, które naprawdę przyjdą.</p>
-<h2>2. Dopasuj grę do czasu i energii</h2>
-<p>Wieczór w tygodniu, po pracy, sprzyja grom na 60 do 90 minut. Długie weekendowe popołudnie zniesie ciężką strategię. Policz też tłumaczenie zasad: nowa, złożona gra potrafi zająć pół godziny, zanim ktokolwiek wykona pierwszy ruch.</p>
-<h2>3. Pomyśl o najmniej doświadczonej osobie</h2>
-<p>Jeśli ktoś dopiero poznaje nowoczesne planszówki, wybierz grę z krótkim wprowadzeniem i prostą turą, żeby ta osoba spędziła wieczór na graniu, a nie na nadrabianiu zasad. Dobrze sprawdzają się też gry kooperacyjne, bo cały stół poznaje reguły razem.</p>
-<h2>4. Niech każdy coś zaproponuje, z umiarem</h2>
-<p>Poproś każdego o jedną lub dwie propozycje. Lista pozostaje na tyle krótka, że da się nad nią głosować, cichsze osoby też mają głos, a jedna kolekcja nie przejmuje całego wieczoru. Osoba, która ma daną grę, powinna potwierdzić, że ją przyniesie i chętnie wytłumaczy zasady.</p>
-<h2>5. Głosujcie na wszystko, w co chętnie zagracie</h2>
-<p>Gdy każdy może zagłosować tylko na jedną grę, głosy rozpraszają się między ulubione tytuły i ktoś kończy wieczór przy grze, której nie lubi. Pozwólcie każdemu głosować na wszystkie propozycje, w które chętnie zagra. To tak zwane głosowanie aprobujące: wygrywa gra, która odpowiada największej liczbie osób, a na wieczorze planszówkowym to ważniejsze niż czyjś absolutny faworyt.</p>
-<h2>6. Rozstrzygajcie remisy uczciwie</h2>
-<ul>
-<li>Zagrajcie najpierw w krótszą grę, a w drugą, jeśli starczy czasu.</li>
-<li>Niech zdecyduje osoba, która będzie tłumaczyć zasady.</li>
-<li>Oddajcie wybór temu, kto wybierał najdawniej.</li>
-</ul>
-<h2>7. W stałej ekipie wybierajcie po kolei</h2>
-<p>Grupy, które spotykają się często, mogą czasem pominąć głosowanie i wybierać grę po kolei. Tłumaczenie zasad rozkłada się na więcej osób, na stół trafiają nowe tytuły, a każdy ma swój wieczór.</p>
-<h2>Jak zrobić to w MeepleTime</h2>
-<p>W ankiecie MeepleTime każdy może proponować gry z wyszukiwarką BoardGameGeek, więc właściwy tytuł i link do niego pojawiają się już podczas pisania. Każdy może zagłosować na dowolnie wiele propozycji, czyli głosowanie aprobujące działa samo, bez tłumaczenia. Gra z największą liczbą głosów pojawia się obok zwycięskiego terminu, a przy remisie prowadzi ta zaproponowana wcześniej. Minimalna i maksymalna liczba graczy, ustawiona przy tworzeniu ankiety, pokazuje, w które dni zbierze się komplet. Ustalasz też termin? Zobacz, <a href="{{guide:schedule}}">jak umówić się na planszówki</a>.</p>
 `
     }
   }
