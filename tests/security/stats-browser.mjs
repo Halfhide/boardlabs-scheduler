@@ -167,13 +167,13 @@ try {
   await page.goto(`${base}/stats?lang=en`);
   await page.waitForSelector('[data-testid="stats-not-found"]');
   await shot(page, 'signed-out-en');
-  assert.equal(await page.evaluate(() => document.title), 'MeppleTime');
+  assert.equal(await page.evaluate(() => document.title), 'MeepleTime');
   pass('Signed out, /stats looks like any missing page');
 
   await emailSignIn(page, ADMIN);
   await page.waitForSelector('[data-testid="stats-page"]');
   await page.waitForFunction(() => document.body.innerText.includes('No polls in the last 12 weeks yet.') && document.body.innerText.includes('No games suggested yet.'));
-  assert.equal(await page.evaluate(() => document.title), 'Usage stats | MeppleTime');
+  assert.equal(await page.evaluate(() => document.title), 'Usage stats | MeepleTime');
   await shot(page, 'empty-en');
   pass('The admin sees the empty state before any poll exists');
 
@@ -213,7 +213,7 @@ try {
   await page.goto(`${base}/stats?lang=pl`);
   await page.waitForFunction(() => document.querySelector('[data-testid="stats-hero"]')?.textContent === '4');
   await page.waitForFunction(() => document.body.innerText.includes('Wieczory z wybranym terminem') && document.body.innerText.includes('z 8 ankiet (50%)'));
-  assert.equal(await page.evaluate(() => document.title), 'Statystyki | MeppleTime');
+  assert.equal(await page.evaluate(() => document.title), 'Statystyki | MeepleTime');
   await shot(page, 'full-pl');
   pass('The page is fully Polish with ?lang=pl');
 

@@ -118,10 +118,10 @@ try {
   reference.setDefaultTimeout(30000);
   monitor(reference, 'reference');
   for (const lang of ['en', 'pl']) {
-    await reference.goto(`https://app.meppletime.today/?lang=${lang}`);
+    await reference.goto(`https://app.meepletime.today/?lang=${lang}`);
     await reference.waitForSelector('#title');
     await shot(reference, `reference-home-${lang}`);
-    await reference.goto(`https://app.meppletime.today/privacy?lang=${lang}`);
+    await reference.goto(`https://app.meepletime.today/privacy?lang=${lang}`);
     await reference.waitForSelector('h1');
     await shot(reference, `reference-privacy-${lang}`);
   }

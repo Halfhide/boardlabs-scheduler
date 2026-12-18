@@ -8,7 +8,8 @@
 // Loads only on the production host: local, emulator and preview builds
 // never request the script (it exists only where Analytics is enabled).
 
-export const ANALYTICS_HOST = 'app.meppletime.today';
+// The old address counts too while it still serves polls (feature 29)
+export const ANALYTICS_HOSTS = ['app.meepletime.today', 'app.meppletime.today'];
 
 export function maskPageview(event) {
   let url;
@@ -19,7 +20,7 @@ export function maskPageview(event) {
 }
 
 export function startAnalytics() {
-  if (typeof window === 'undefined' || window.location.hostname !== ANALYTICS_HOST) return;
+  if (typeof window === 'undefined' || !ANALYTICS_HOSTS.includes(window.location.hostname)) return;
   window.va = window.va || function (...params) { (window.vaq = window.vaq || []).push(params); };
   window.va('beforeSend', maskPageview);
   if (document.querySelector('script[src="/_vercel/insights/script.js"]')) return;

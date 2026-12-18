@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
 
 const SIZES = [16, 32, 48];
-const svg = readFileSync('landing/assets/mepple-mark.svg', 'utf8');
+const svg = readFileSync('landing/assets/meeple-mark.svg', 'utf8');
 
 const browser = await puppeteer.launch({
   executablePath:

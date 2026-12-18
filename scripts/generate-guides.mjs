@@ -10,8 +10,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { GUIDES, HUB, UI } from './guides/content.mjs';
 
-const SITE = 'https://www.meppletime.today';
-const LANDING_UPDATED = '2026-11-17';
+const SITE = 'https://www.meepletime.today';
+const LANDING_UPDATED = '2026-12-17';
 const LANGS = ['en', 'pl'];
 
 const MONTHS = {
@@ -34,8 +34,8 @@ const minutesToRead = (html) => Math.max(2, Math.round(stripTags(html).split(' '
 const homePath = (lang) => (lang === 'en' ? '/' : '/pl/');
 const hubPath = (lang) => `${homePath(lang)}${HUB[lang].slug}/`;
 const guidePath = (guide, lang) => `${hubPath(lang)}${guide[lang].slug}/`;
-const appUrl = (lang) => `https://app.meppletime.today/?lang=${lang}`;
-const privacyUrl = (lang) => `https://app.meppletime.today/privacy?lang=${lang}`;
+const appUrl = (lang) => `https://app.meepletime.today/?lang=${lang}`;
+const privacyUrl = (lang) => `https://app.meepletime.today/privacy?lang=${lang}`;
 const abs = (path) => SITE + path;
 
 // Shared CSS: everything in the landing stylesheet before the hero
@@ -145,7 +145,8 @@ const jsonLd = (data) =>
 const PUBLISHER = {
   '@type': 'Organization',
   '@id': `${SITE}/#organization`,
-  name: 'MeppleTime',
+  name: 'MeepleTime',
+  alternateName: 'MeppleTime',
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png`, width: 180, height: 180 },
   sameAs: ['https://github.com/Halfhide/boardlabs-scheduler']
@@ -179,7 +180,7 @@ function head({ lang, title, description, path, altPaths, ogType, ld, extraMeta 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-${robots ? `  <meta name="robots" content="${robots}" />\n` : ''}${path ? `  <link rel="canonical" href="${abs(path)}" />\n` : ''}${alternates ? alternates + '\n' : ''}  <meta property="og:site_name" content="MeppleTime" />
+${robots ? `  <meta name="robots" content="${robots}" />\n` : ''}${path ? `  <link rel="canonical" href="${abs(path)}" />\n` : ''}${alternates ? alternates + '\n' : ''}  <meta property="og:site_name" content="MeepleTime" />
   <meta property="og:type" content="${ogType}" />
 ${path ? `  <meta property="og:url" content="${abs(path)}" />\n` : ''}  <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
@@ -192,7 +193,7 @@ ${path ? `  <meta property="og:url" content="${abs(path)}" />\n` : ''}  <meta pr
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${SITE}/assets/og-card.png" />
 ${extraMeta}${ld ? ld + '\n' : ''}${ANALYTICS}  <meta name="theme-color" content="#c67139" />
-  <link rel="icon" type="image/svg+xml" href="/assets/mepple-mark.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/meeple-mark.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 ${FONT_PRELOADS}
   <style>
@@ -210,9 +211,9 @@ function nav(lang, altPaths) {
     return `<a href="${href}" hreflang="${l}" lang="${l}" data-lang="${l}"${current}>${l.toUpperCase()}</a>`;
   };
   return `    <nav>
-      <a class="brand" href="${homePath(lang)}" aria-label="MeppleTime">
-        <img src="/assets/mepple-mark.svg" alt="" aria-hidden="true" width="349" height="369" style="height:40px;width:auto" />
-        <span class="brand-word"><span class="m">Mepple</span><span class="t">Time</span></span>
+      <a class="brand" href="${homePath(lang)}" aria-label="MeepleTime">
+        <img src="/assets/meeple-mark.svg" alt="" aria-hidden="true" width="349" height="369" style="height:40px;width:auto" />
+        <span class="brand-word"><span class="m">Meeple</span><span class="t">Time</span></span>
       </a>
       <a class="nav-link" href="${hubPath(lang)}">${ui.guides}</a>
       <span class="nav-spacer"></span>
@@ -226,8 +227,8 @@ function nav(lang, altPaths) {
 function footer(lang) {
   const ui = UI[lang];
   return `    <footer>
-      <img src="/assets/mepple-mark.svg" alt="" aria-hidden="true" width="349" height="369" loading="lazy" style="height:22px;width:auto" />
-      <span class="brand-word"><span class="m">Mepple</span><span class="t">Time</span></span>
+      <img src="/assets/meeple-mark.svg" alt="" aria-hidden="true" width="349" height="369" loading="lazy" style="height:22px;width:auto" />
+      <span class="brand-word"><span class="m">Meeple</span><span class="t">Time</span></span>
       <span>${ui.footNote}</span>
       <span class="foot-spacer"></span>
       <a href="${hubPath(lang)}">${ui.guides}</a>
@@ -282,7 +283,7 @@ function card(guide, lang) {
 
 function crumbs(lang, items) {
   const ui = UI[lang];
-  const all = [{ name: 'MeppleTime', path: homePath(lang) }, ...items];
+  const all = [{ name: 'MeepleTime', path: homePath(lang) }, ...items];
   const html = all.map((c, i) => (i < all.length - 1
     ? `<a href="${c.path}">${esc(c.name)}</a>`
     : `<span aria-current="page">${esc(c.name)}</span>`)).join('<span aria-hidden="true">/</span>');
@@ -438,7 +439,7 @@ ${LANG_SCRIPT}
 function notFoundPage() {
   const en = UI.en;
   const pl = UI.pl;
-  return `${head({ lang: 'en', title: `${en.notFoundTitle} | MeppleTime`, description: en.notFoundBody, ogType: 'website', robots: 'noindex' })}
+  return `${head({ lang: 'en', title: `${en.notFoundTitle} | MeepleTime`, description: en.notFoundBody, ogType: 'website', robots: 'noindex' })}
 <body>
   <div class="wrap">
 ${nav('en', null)}
@@ -451,9 +452,9 @@ ${nav('en', null)}
         <p class="hub-intro">${pl.notFoundBody}</p>
       </div>
       <div class="cards">
-        <a class="card" href="/"><h3>${en.notFoundHome}</h3><p>www.meppletime.today</p></a>
-        <a class="card" href="/pl/" lang="pl"><h3>${pl.notFoundHome}</h3><p>www.meppletime.today/pl/</p></a>
-        <a class="card" href="${appUrl('en')}"><h3>${en.openApp}</h3><p>app.meppletime.today</p></a>
+        <a class="card" href="/"><h3>${en.notFoundHome}</h3><p>www.meepletime.today</p></a>
+        <a class="card" href="/pl/" lang="pl"><h3>${pl.notFoundHome}</h3><p>www.meepletime.today/pl/</p></a>
+        <a class="card" href="${appUrl('en')}"><h3>${en.openApp}</h3><p>app.meepletime.today</p></a>
       </div>
     </main>
 ${footer('en')}
@@ -486,9 +487,9 @@ ${GUIDES.map((g) => entry({ en: guidePath(g, 'en'), pl: guidePath(g, 'pl') }, g.
 // crawlers behind them, with links to every public page
 function llmsTxt() {
   const list = (lang) => GUIDES.map((g) => `- [${g[lang].h1}](${abs(guidePath(g, lang))}): ${g[lang].description}`).join('\n');
-  return `# MeppleTime
+  return `# MeepleTime
 
-> MeppleTime is a free web app for scheduling board game nights. The organizer proposes possible dates and shares one link; friends vote yes, maybe or no on each date without creating an account, and the group can also suggest board games (with BoardGameGeek search) and vote on what to play. It is available in English and Polish.
+> MeepleTime is a free web app for scheduling board game nights. The organizer proposes possible dates and shares one link; friends vote yes, maybe or no on each date without creating an account, and the group can also suggest board games (with BoardGameGeek search) and vote on what to play. It is available in English and Polish.
 
 Key facts:
 
@@ -498,12 +499,13 @@ Key facts:
 - Features: yes/maybe/no voting on dates, a group availability heatmap, a Doodle-style table of everyone's answers, optional voting deadline, minimum and maximum player counts, game suggestions and voting with BoardGameGeek search, locking the final date, comments.
 - Polls propose whole days, not time slots. They are deleted automatically about a year after their last proposed date.
 - Made for board game groups, but it works for any small group picking a date.
+- Name: MeepleTime, after the meeple pieces from board games. Until December 2026 it was misspelled MeppleTime (meppletime.today); those addresses redirect here. Not related to the Meepletime playtest timer for game designers.
 
 ## Main pages
 
-- [MeppleTime (English)](${SITE}/): what it is, how it works, FAQ
-- [MeppleTime (Polski)](${SITE}/pl/): the same page in Polish
-- [Open the app](https://app.meppletime.today/): create a poll
+- [MeepleTime (English)](${SITE}/): what it is, how it works, FAQ
+- [MeepleTime (Polski)](${SITE}/pl/): the same page in Polish
+- [Open the app](https://app.meepletime.today/): create a poll
 
 ## Guides (English)
 
@@ -515,7 +517,7 @@ ${list('pl')}
 
 ## Optional
 
-- [Privacy](https://app.meppletime.today/privacy): what is stored, where, and for how long
+- [Privacy](https://app.meepletime.today/privacy): what is stored, where, and for how long
 - [Source code](https://github.com/Halfhide/boardlabs-scheduler): the full app, GPL-3
 `;
 }

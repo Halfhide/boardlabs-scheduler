@@ -98,7 +98,7 @@ if (mode === 'create') {
     })),
   });
   console.log(`created ${pollId}`);
-  console.log(`https://app.meppletime.today/poll/${pollId}`);
+  console.log(`https://app.meepletime.today/poll/${pollId}`);
 } else if (mode === 'expire' && pollIdArg) {
   const ref = doc(db, 'polls', pollIdArg);
   const snap = await getDoc(ref);

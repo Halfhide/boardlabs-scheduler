@@ -19,8 +19,8 @@ const pwaPlugin = VitePWA({
   registerType: 'autoUpdate',
   includeAssets: ['apple-touch-icon.png'],
   manifest: {
-    name: 'MeppleTime',
-    short_name: 'MeppleTime',
+    name: 'MeepleTime',
+    short_name: 'MeepleTime',
     description:
       'Create a poll, share the link, and find the best date for your next board game night.',
     theme_color: '#c67139',

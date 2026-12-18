@@ -55,7 +55,7 @@ function PollView() {
   // Depends on t so this re-wins after RouteHead's own language
   // effect resets the title on a language toggle.
   useEffect(() => {
-    if (poll?.title) document.title = `${poll.title} | MeppleTime`;
+    if (poll?.title) document.title = `${poll.title} | MeepleTime`;
   }, [poll?.title, t]);
   const { identity, transferStarted } = useAuth();
   const [voterName, setVoterName] = useLocalStorage('voterName', '');
