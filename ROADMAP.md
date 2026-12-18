@@ -65,7 +65,7 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 26 | Usage stats page    | 7     | done        |
 | 27 | Landing visual pass | 7     | done        |
 | 28 | Ivy, website + app  | 7     | done        |
-| 29 | Rename to MeepleTime | 7    | in review   |
+| 29 | Rename to MeepleTime | 7    | done        |
 | 30 | Finalize nudges + stats split | 7 | not started |
 
 ## Phase 1: Poll lifecycle (foundations)
@@ -1394,7 +1394,8 @@ start dates may lie in the past, but update them when that changes.
 
 ### 29. Rename to MeepleTime (added 17 Dec 2026 on Adam's request)
 
-Status: in review (17 Dec 2026). Adam: "name meppletime is a mistake, i
+Status: done (switched 18 Dec 2026, PR #21, 899aba2), except the old
+app address redirect, due after 16 Jan 2027 (see below). Adam: "name meppletime is a mistake, i
 wanted to name it meepletime ... lay out a plan how to do it without
 hurting the app and current seo". Plan with the facts behind it:
 projects/meppletime/rename-meepletime/PLAN.md (outside the repo).
@@ -1420,13 +1421,26 @@ projects/meppletime/rename-meepletime/PLAN.md (outside the repo).
   - The server origin allowlist and analytics accept both hosts.
 - The production build gate now requires app.meepletime.today among
   Firebase's authorized domains.
-- Switch steps (Adam with Claude):
-  1. Vercel domains.
-  2. Firebase authorized domain.
-  3. reCAPTCHA key domains: without them, App Check fails on the new
-     host.
-  4. Search Console Change of Address and Bing Site Move after the
-     website's 308 redirect.
+- Switch steps (Adam with Claude), all done and checked 18 Dec 2026:
+  1. meepletime.today bought in Vercel (Vercel DNS). Landing project:
+     www.meepletime.today (Production), meepletime.today 308 to www.
+     App project: app.meepletime.today.
+  2. Firebase authorized domains: app.meepletime.today.
+  3. reCAPTCHA v3 key domains: meepletime.today (covers subdomains).
+  4. Merge of PR #21.
+  5. Old website hosts (www and apex meppletime.today) 308 to
+     www.meepletime.today, path and query kept; all 10 pages on both
+     hosts checked, one hop.
+  6. Search Console: Domain property meepletime.today (TXT in Vercel
+     DNS), sitemap, Change of Address confirmed.
+  7. Bing: new site imported from Search Console, sitemap and the 10
+     URLs submitted. Bing's new console has no Site Move tool; the
+     redirects carry the move.
+- Checked on production: website EN/PL and guides at 1440 and 390 px
+  without console errors, failed requests or overflow; the app on the
+  new host passes App Check in a real browser; the old app address
+  shows the notice (returning visitors from their second load, because
+  of the PWA cache).
 - The old app address redirects (308, path kept) only once no poll
   created there is still open: not before 16 Jan 2027 (open polls on
   17 Dec end 31 Dec and 15 Jan; both organizers are guests). Calendar
@@ -1796,3 +1810,6 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
 - 17 Dec 2026: feature 26 done (live, real data seen); feature 29
   (rename to MeepleTime) in review; feature 30 (finalize nudges and a
   split headline) added.
+- 18 Dec 2026: feature 29 (rename to MeepleTime) done: new domain
+  live, old website redirected, Search Console Change of Address and
+  Bing submitted. The old app address stays until after 16 Jan 2027.
