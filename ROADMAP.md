@@ -68,7 +68,7 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 29 | Rename to MeepleTime | 7    | in review   |
 | 30 | Finalize nudges + stats split | 7 | not started |
 | 31 | SEO tech batch      | 7     | in review   |
-| 32 | Voter link + poll link previews | 7 | not started |
+| 32 | Voter link + poll link previews | 7 | in review   |
 | 33 | Competitor comparison pages | 7 | not started |
 | 34 | Guides: RPG sessions, regular group | 7 | not started |
 
@@ -1478,14 +1478,31 @@ IndexNow item from section 5:
 
 ### 32. Voter link and poll link previews (added 18 Dec 2026 on Adam's request)
 
-Status: not started. Adam chose it on 18 Dec 2026 and said the poll
-title may appear in chat previews. This deliberately reverses the
+Status: in review (18 Dec 2026). Adam chose it on 18 Dec 2026 and said
+the poll title may appear in chat previews. This deliberately reverses the
 "OG tags" part of the 15 Jul 2026 rejection below, for poll links only.
 - Poll pages: a light "Plan your own game night" link to the website,
   because every voter is a potential organizer.
 - Server-rendered Open Graph and Twitter tags for `/poll/<id>` on the
   app, so a pasted link previews as the poll title plus MeepleTime.
   Poll pages stay noindex.
+- Built: vercel.json sends `/poll/<id>` to `api/poll-preview.js`
+  (`server/poll-preview.mjs`) only for link-preview robots, by user
+  agent (Facebook/Messenger, WhatsApp and Signal, iMessage, X, Slack,
+  Telegram, Discord, LinkedIn, Teams, Viber and others). People get the
+  app exactly as before. The function reads only the poll title (v2 and
+  legacy polls) and answers with the deployed index.html with the
+  title, description, og:url and og:locale filled in, so a person
+  mistaken for a robot still gets the app. Wording is English or Polish,
+  guessed from the title (polls store no language). Unknown polls keep
+  the generic tags. Shared caches may keep a preview for 5 minutes.
+- Poll pages show non-creators "Planning a game night of your own? See
+  how MeepleTime works" (PL too), linking to the website in a new tab.
+- The privacy page says chat apps may fetch the poll title for previews.
+- Tests: server/poll-preview.test.js, emulator suite
+  tests/security/poll-preview-browser.mjs. The user-agent routing can
+  only be checked on production (previews sit behind Vercel
+  Authentication).
 
 ### 33. Competitor comparison pages (added 18 Dec 2026 on Adam's request)
 
@@ -1855,3 +1872,4 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
   split headline) added.
 - 18 Dec 2026: features 31 to 34 added from the 17 Dec SEO/GEO audit
   (Adam chose all four); feature 31 (SEO tech batch) in review.
+- 18 Dec 2026: feature 32 (voter link and poll link previews) in review.

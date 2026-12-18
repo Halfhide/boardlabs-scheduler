@@ -7,6 +7,17 @@
   ],
   "rewrites": [
     {
+      "source": "/poll/:pollId",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|Slackbot|TelegramBot|Discordbot|LinkedInBot|SkypeUriPreview|Viber|redditbot|Pinterestbot|Mastodon|Bluesky|Iframely|Embedly|Google-PageRenderer).*"
+        }
+      ],
+      "destination": "/api/poll-preview?id=:pollId"
+    },
+    {
       "source": "/((?!api/|_vercel/|sitemap\\.xml$).*)",
       "destination": "/index.html"
     }
