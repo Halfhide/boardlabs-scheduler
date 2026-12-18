@@ -45,7 +45,7 @@ const playerCount = (votes) => votes.reduce((n, v) => n + voteWeight(v), 0);
 const nameWithGuests = (v) => (v.guests ? `${v.voterName} +${v.guests}` : v.voterName);
 
 function PollView() {
-  const { t, dateLocale } = useTranslation();
+  const { t, lang, dateLocale } = useTranslation();
   const { pollId } = useParams();
   const navigate = useNavigate();
   const { poll, loading, error } = usePoll(pollId);
@@ -437,6 +437,21 @@ function PollView() {
         maxPlayers={poll.maxPlayers ?? null}
         onDateClick={handleDateClick}
       />
+
+      {/* Every voter is a potential organizer (feature 32) */}
+      {!isCreator && (
+        <p className="text-center text-sm text-neutral-700 pt-2">
+          {t('planOwnPrompt')}{' '}
+          <a
+            href={lang === 'pl' ? 'https://www.meepletime.today/pl/' : 'https://www.meepletime.today/'}
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-terra-700 underline underline-offset-2 hover:text-terra-800"
+          >
+            {t('planOwnLink')}
+          </a>
+        </p>
+      )}
 
       {/* Date Modal */}
       {selectedDate && (
