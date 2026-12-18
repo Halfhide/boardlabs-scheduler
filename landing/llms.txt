@@ -21,13 +21,17 @@ Key facts:
 ## Guides (English)
 
 - [How to schedule a board game night with friends](https://www.meepletime.today/guides/how-to-schedule-a-board-game-night/): Get game night on the calendar: propose a few dates, share one poll link, set a deadline and check the player count before you lock the night.
-- [A Doodle alternative built for board game nights](https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/): How MeepleTime compares with Doodle, Rallly and chat polls for planning board game nights: date voting, game voting, player counts and free-plan limits.
+- [A Doodle alternative built for board game nights](https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/): MeepleTime compared with Doodle, Rallly, EventMoot, Framadate, When2meet and chat polls for board game nights: date and game voting, player counts, free limits.
+- [MeepleTime vs Rallly](https://www.meepletime.today/guides/meepletime-vs-rallly/): Rallly and MeepleTime both run free date polls without accounts. How they differ for game nights: game voting, player counts, deadlines, time slots and limits.
+- [MeepleTime vs EventMoot](https://www.meepletime.today/guides/meepletime-vs-eventmoot/): MeepleTime and EventMoot both let a group vote on the date and the game. How they differ on accounts, free limits, BoardGameGeek, player counts and reminders.
 - [How to choose what to play at game night](https://www.meepletime.today/guides/how-to-choose-a-board-game-as-a-group/): Pick the game for game night without a long debate: filter by player count and time, collect suggestions, then vote for everything you would enjoy.
 
 ## Poradniki (Polski)
 
 - [Jak umówić się na planszówki ze znajomymi](https://www.meepletime.today/pl/poradniki/jak-umowic-sie-na-planszowki/): Jak ustalić termin planszówek: kilka konkretnych dat, jeden link do ankiety, termin głosowania i liczba graczy sprawdzona, zanim zaklepiesz wieczór.
-- [Alternatywa dla Doodle stworzona z myślą o planszówkach](https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/): Porównanie MeepleTime z Doodle, Rallly i ankietami na czacie przy planowaniu planszówek: głosowanie na terminy i gry, liczba graczy, limity darmowych planów.
+- [Alternatywa dla Doodle stworzona z myślą o planszówkach](https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/): MeepleTime na tle Doodle, Rallly, EventMoot, Framadate, When2meet i ankiet na czacie: głosowanie na terminy i gry, liczba graczy, limity darmowych planów.
+- [MeepleTime czy Rallly](https://www.meepletime.today/pl/poradniki/meepletime-czy-rallly/): Rallly i MeepleTime to darmowe ankiety terminów bez kont. Czym różnią się przy planszówkach: głosowanie na gry, liczba graczy, termin głosowania i limity.
+- [MeepleTime czy EventMoot](https://www.meepletime.today/pl/poradniki/meepletime-czy-eventmoot/): MeepleTime i EventMoot pozwalają głosować na termin i grę. Czym się różnią: konta, limity darmowego planu, BoardGameGeek, liczba graczy i przypomnienia.
 - [Jak wybrać grę na wieczór planszówkowy](https://www.meepletime.today/pl/poradniki/jak-wybrac-gre-na-wieczor-planszowkowy/): Jak wybrać grę bez długiej dyskusji: odsiej tytuły po liczbie graczy i czasie, zbierz propozycje, a potem głosujcie na wszystko, w co chętnie zagracie.
 
 ## Optional
