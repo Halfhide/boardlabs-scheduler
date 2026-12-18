@@ -16,7 +16,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Alternatywa dla Doodle do planowania planszówek | MeepleTime</title>
-  <meta name="description" content="Porównanie MeepleTime z Doodle, Rallly i ankietami na czacie przy planowaniu planszówek: głosowanie na terminy i gry, liczba graczy, limity darmowych planów." />
+  <meta name="description" content="MeepleTime na tle Doodle, Rallly, EventMoot, Framadate, When2meet i ankiet na czacie: głosowanie na terminy i gry, liczba graczy, limity darmowych planów." />
   <link rel="canonical" href="https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/" />
   <link rel="alternate" hreflang="en" href="https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/" />
   <link rel="alternate" hreflang="pl" href="https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/" />
@@ -25,17 +25,17 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/" />
   <meta property="og:title" content="Alternatywa dla Doodle do planowania planszówek | MeepleTime" />
-  <meta property="og:description" content="Porównanie MeepleTime z Doodle, Rallly i ankietami na czacie przy planowaniu planszówek: głosowanie na terminy i gry, liczba graczy, limity darmowych planów." />
+  <meta property="og:description" content="MeepleTime na tle Doodle, Rallly, EventMoot, Framadate, When2meet i ankiet na czacie: głosowanie na terminy i gry, liczba graczy, limity darmowych planów." />
   <meta property="og:image" content="https://www.meepletime.today/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="pl_PL" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Alternatywa dla Doodle do planowania planszówek | MeepleTime" />
-  <meta name="twitter:description" content="Porównanie MeepleTime z Doodle, Rallly i ankietami na czacie przy planowaniu planszówek: głosowanie na terminy i gry, liczba graczy, limity darmowych planów." />
+  <meta name="twitter:description" content="MeepleTime na tle Doodle, Rallly, EventMoot, Framadate, When2meet i ankiet na czacie: głosowanie na terminy i gry, liczba graczy, limity darmowych planów." />
   <meta name="twitter:image" content="https://www.meepletime.today/assets/og-card.png" />
   <meta property="article:published_time" content="2026-11-17" />
-  <meta property="article:modified_time" content="2026-12-17" />
+  <meta property="article:modified_time" content="2026-12-18" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,10 +44,10 @@
       "@type": "Article",
       "@id": "https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/#article",
       "headline": "Alternatywa dla Doodle stworzona z myślą o planszówkach",
-      "description": "Porównanie MeepleTime z Doodle, Rallly i ankietami na czacie przy planowaniu planszówek: głosowanie na terminy i gry, liczba graczy, limity darmowych planów.",
+      "description": "MeepleTime na tle Doodle, Rallly, EventMoot, Framadate, When2meet i ankiet na czacie: głosowanie na terminy i gry, liczba graczy, limity darmowych planów.",
       "inLanguage": "pl",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/",
       "image": "https://www.meepletime.today/assets/og-card.png",
       "author": {
@@ -64,6 +64,18 @@
         {
           "@type": "Thing",
           "name": "Rallly"
+        },
+        {
+          "@type": "Thing",
+          "name": "EventMoot"
+        },
+        {
+          "@type": "Thing",
+          "name": "Framadate"
+        },
+        {
+          "@type": "Thing",
+          "name": "When2meet"
         },
         {
           "@type": "Thing",
@@ -461,6 +473,8 @@
     .compare tbody th { background: var(--surface); box-shadow: 1px 0 0 rgb(32 30 29 / 0.12); }
     .compare thead th:first-child { background: var(--ground); }
     .swipe-hint { display: none; font-size: 14px; color: var(--neutral-700); margin: 0 0 6px; }
+    /* Two-tool tables (head-to-head pages) fit a phone without sideways scrolling */
+    table.compare.pair { min-width: 0; }
     .checked { font-size: 14px; color: var(--neutral-700); }
     .sources { font-size: 14.5px; }
     .sources li { overflow-wrap: anywhere; }
@@ -489,6 +503,10 @@
     }
     @media (max-width: 640px) {
       .swipe-hint { display: block; }
+      table.compare.pair { font-size: 13.5px; table-layout: fixed; }
+      .compare.pair th, .compare.pair td { padding: 9px 7px; overflow-wrap: anywhere; }
+      .compare.pair tbody th, .compare.pair thead th:first-child { position: static; min-width: 0; width: 31%; }
+      .compare.pair tbody th { font-size: 13px; }
       footer .foot-spacer { flex-basis: 100%; height: 0; margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -516,10 +534,10 @@
       <div class="crumbs" role="navigation" aria-label="Ścieżka nawigacji"><a href="/pl/">MeepleTime</a><span aria-hidden="true">/</span><a href="/pl/poradniki/">Poradniki</a><span aria-hidden="true">/</span><span aria-current="page">Alternatywa dla Doodle do planszówek</span></div>
         <p class="kicker">Poradnik</p>
         <h1 class="page-title">Alternatywa dla Doodle stworzona z myślą o planszówkach</h1>
-        <p class="meta">Aktualizacja: <time datetime="2026-12-17">17 grudnia 2026</time> · 4 min czytania</p>
+        <p class="meta">Aktualizacja: <time datetime="2026-12-18">18 grudnia 2026</time> · 7 min czytania</p>
         <div class="tldr">
           <p class="tldr-label">W skrócie</p>
-          <p>Doodle, Rallly i ankiety na czacie służą do znalezienia terminu. Grupa planszówkowa musi jeszcze ustalić, w co zagra i czy zbierze się wystarczająco dużo osób. MeepleTime prowadzi ankietę terminów tak samo (jeden link, głosujący bez kont, tak, może albo nie przy każdej dacie), a do tego ma głosowanie na gry z wyszukiwarką BoardGameGeek i liczbę graczy. Jest darmowy, bez reklam i bez płatnej wersji.</p>
+          <p>Doodle, Rallly, Framadate, When2meet i ankiety na czacie służą do znalezienia terminu. Grupa planszówkowa musi jeszcze ustalić, w co zagra i czy zbierze się wystarczająco dużo osób. EventMoot to jedyne inne znalezione przez nas narzędzie z głosowaniem na grę, ale organizator potrzebuje w nim konta, a darmowy plan ma miesięczne limity. MeepleTime prowadzi ankietę terminów tak samo (jeden link, bez kont, tak, może albo nie przy każdej dacie), a do tego ma głosowanie na gry z wyszukiwarką BoardGameGeek i liczbę graczy. Jest darmowy, bez reklam i bez płatnej wersji.</p>
         </div>
         <p>Jeśli wasza ekipa korzysta już z Doodle albo z ankiety na grupowym czacie, zna ten schemat: ktoś wypisuje daty, wszyscy zaznaczają kratki, a prawdziwe pytania zaczynają się później. W co gramy? Czy da się w to zagrać w sześć osób? Kto naprawdę przyjdzie? Poniżej porównujemy popularne narzędzia do tego zadania na podstawie dokumentacji samych dostawców.</p>
         <h2 id="czego-potrzebuje-ankieta-na-planszowki">Czego potrzebuje ankieta na planszówki</h2>
@@ -531,23 +549,23 @@
         <li><strong>Jasnej odpowiedzi na koniec.</strong> Jedna data, jedna gra i lista osób, które przyjdą.</li>
         </ul>
         <h2 id="porownanie-w-skrocie">Porównanie w skrócie</h2>
-        <p class="swipe-hint">Przesuń tabelę w bok, aby zobaczyć wszystkie cztery narzędzia.</p>
+        <p class="swipe-hint">Przesuń tabelę w bok, aby zobaczyć wszystkie pięć narzędzi.</p>
         <div class="table-scroll">
         <table class="compare">
-        <caption class="sr-only">Porównanie MeepleTime, Doodle, Rallly i ankiet na czacie przy planowaniu wieczoru planszówkowego</caption>
-        <thead><tr><th scope="col"><span class="sr-only">Funkcja</span></th><th scope="col" class="us">MeepleTime</th><th scope="col">Doodle (plan darmowy)</th><th scope="col">Rallly (plan darmowy)</th><th scope="col">Ankieta na czacie (WhatsApp, Messenger)</th></tr></thead>
+        <caption class="sr-only">Porównanie MeepleTime, Doodle, Rallly, EventMoot i ankiet na czacie przy planowaniu wieczoru planszówkowego</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Funkcja</span></th><th scope="col" class="us">MeepleTime</th><th scope="col">Doodle (plan darmowy)</th><th scope="col">Rallly (plan darmowy)</th><th scope="col">EventMoot (plan darmowy)</th><th scope="col">Ankieta na czacie (WhatsApp, Messenger)</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Cena</th><td class="us">Darmowy, bez płatnej wersji</td><td>Plan darmowy i płatny Pro</td><td>Plan darmowy i płatny Pro</td><td>Darmowa w aplikacji</td></tr>
-        <tr><th scope="row">Głosujący potrzebują konta</th><td class="us">Nie</td><td>Nie</td><td>Nie</td><td>Trzeba być na czacie</td></tr>
-        <tr><th scope="row">Tak, może albo nie przy każdej dacie</th><td class="us">Tak</td><td>Tak (opcja „if need be”)</td><td>Tak (opcja „if need be”)</td><td>Nie, wybór z listy</td></tr>
-        <tr><th scope="row">Ankiety w darmowym planie</th><td class="us">Bez limitu</td><td>Jedna ankieta grupowa</td><td>3 zbierające głosy naraz</td><td>Bez limitu</td></tr>
-        <tr><th scope="row">Propozycje gier i głosowanie na nie</th><td class="us">Tak, z wyszukiwarką BoardGameGeek</td><td>Brak</td><td>Brak</td><td>Osobna ankieta</td></tr>
-        <tr><th scope="row">Liczba graczy przy dacie</th><td class="us">Tak</td><td>Brak</td><td>Brak</td><td>Nie</td></tr>
-        <tr><th scope="row">Jak długo ankieta jest dostępna</th><td class="us">Około roku po ostatniej dacie</td><td>Może zostać usunięta, gdy jest nieaktywna</td><td>Usuwana 30 dni po minięciu dat, jeśli jest nieaktywna</td><td>Tak długo jak czat</td></tr>
+        <tr><th scope="row">Cena</th><td class="us">Darmowy, bez płatnej wersji</td><td>Plan darmowy i płatny Pro</td><td>Plan darmowy i płatny Pro</td><td>Plan darmowy i płatny Ent</td><td>Darmowa w aplikacji</td></tr>
+        <tr><th scope="row">Głosujący potrzebują konta</th><td class="us">Nie</td><td>Nie</td><td>Nie</td><td>Nie</td><td>Trzeba być na czacie</td></tr>
+        <tr><th scope="row">Tak, może albo nie przy każdej dacie</th><td class="us">Tak</td><td>Tak (opcja „if need be”)</td><td>Tak (opcja „if need be”)</td><td>Tak</td><td>Nie, wybór z listy</td></tr>
+        <tr><th scope="row">Ankiety w darmowym planie</th><td class="us">Bez limitu</td><td>Jedna ankieta grupowa</td><td>3 zbierające głosy naraz</td><td>5 wydarzeń miesięcznie</td><td>Bez limitu</td></tr>
+        <tr><th scope="row">Propozycje gier i głosowanie na nie</th><td class="us">Tak, z wyszukiwarką BoardGameGeek</td><td>Brak</td><td>Brak</td><td>Ranking gier wpisanych przez organizatora</td><td>Osobna ankieta</td></tr>
+        <tr><th scope="row">Liczba graczy przy dacie</th><td class="us">Tak</td><td>Brak</td><td>Brak</td><td>Brak w dokumentacji</td><td>Nie</td></tr>
+        <tr><th scope="row">Jak długo ankieta jest dostępna</th><td class="us">Około roku po ostatniej dacie</td><td>Może zostać usunięta, gdy jest nieaktywna</td><td>Usuwana 30 dni po minięciu dat, jeśli jest nieaktywna</td><td>Tak długo, jak istnieje wydarzenie</td><td>Tak długo jak czat</td></tr>
         </tbody>
         </table>
         </div>
-        <p class="checked">Stan na 17 listopada 2026 według stron samych dostawców (źródła poniżej). Plany się zmieniają, więc zanim oprzesz się na jakimś limicie, sprawdź aktualne warunki.</p>
+        <p class="checked">Stan według stron samych dostawców: Doodle i ankiety na czacie na 17 listopada 2026, pozostałe narzędzia na 18 grudnia 2026 (źródła poniżej). Plany się zmieniają, więc zanim oprzesz się na jakimś limicie, sprawdź aktualne warunki.</p>
         <h2 id="doodle">Doodle</h2>
         <p>Doodle to nazwa, którą zna większość osób, a jego ankieta grupowa dobrze radzi sobie z samym terminem: uczestnicy głosują bez konta i mogą odpowiedzieć „if need be”, czyli „w razie potrzeby”. Dla stałej ekipy darmowy plan jest jednak wąski. Strona z planami Doodle wymienia w darmowym planie jedną ankietę grupową, a centrum pomocy podaje, że termin głosowania, limit uczestników i przypomnienia to płatne funkcje planu Professional. Brak reklam również figuruje wśród płatnych korzyści. Nie ma wbudowanego sposobu na wybór gry ani sprawdzenie liczby graczy.</p>
         <p><strong>Doodle sprawdzi się, jeśli</strong> płacisz za niego w pracy albo potrzebujesz konkretnych godzin w ciągu dnia, a nie całych dni.</p>
@@ -557,10 +575,23 @@
         <h2 id="ankieta-na-grupowym-czacie">Ankieta na grupowym czacie</h2>
         <p>Ankiety w WhatsAppie i Messengerze to najszybsze rozwiązanie, gdy cała grupa i tak siedzi na jednym czacie. To jednak ankiety z listą opcji: każdy wybiera z listy, więc nie ma odpowiedzi tak, może albo nie przy każdej dacie ani zestawienia, kto może którego wieczoru, a wybór gry wymaga drugiej ankiety. Sprawdzają się przy dwóch, trzech osobach i niemal oczywistym terminie, przy większej grupie robi się chaos.</p>
         <p><strong>Ankieta na czacie sprawdzi się, jeśli</strong> grupa jest mała, a termin prawie ustalony.</p>
+        <h2 id="eventmoot">EventMoot</h2>
+        <p>EventMoot to narzędzie najbliższe MeepleTime: aplikacja do umawiania sesji D&amp;D, RPG i planszówek, w której jedno wydarzenie łączy ankietę terminów z drugą ankietą o grze. Goście odpowiadają tak, może albo nie bez zakładania konta, a ankieta o grze może mieć formę rankingu, w którym pierwsze miejsce daje najwięcej punktów. EventMoot ma też opcjonalny termin głosowania, przypomnienia i zatwierdzanie terminu z plikiem kalendarza. Organizator musi mieć konto, a darmowy plan pozwala na 5 wydarzeń miesięcznie, po maksymalnie 20 uczestników; płatny plan Ent (5 USD miesięcznie albo 50 USD rocznie) dodaje cykliczne sesje i synchronizację z kalendarzem. W dokumentacji nie znaleźliśmy wyszukiwarki BoardGameGeek ani ustawienia liczby graczy, a interfejs, który widzieliśmy, jest tylko po angielsku.</p>
+        <p><strong>EventMoot sprawdzi się, jeśli</strong> prowadzisz stałą kampanię albo klub i zależy ci na przypomnieniach, synchronizacji z kalendarzem albo rankingu gier. Szczegółowe porównanie znajdziesz w tekście <a href="/pl/poradniki/meepletime-czy-eventmoot/">MeepleTime czy EventMoot</a>.</p>
+        <h2 id="can-we-play">Can We Play?</h2>
+        <p>Can We Play? to darmowy kalendarz dostępności bez reklam, przeznaczony dla stałych grup RPG i planszówkowych. Zamiast odpowiadać za każdym razem na nową ankietę, gracze na bieżąco oznaczają najbliższe daty jako dostępne, może albo niedostępne, a mistrz gry zatwierdza sesję, która pojawia się potem w kalendarzach wszystkich. Można ustawić minimalną liczbę graczy, a daty poniżej tego progu są oznaczane. Każdy, także gracze, loguje się kontem Google albo Discord, a „gra” oznacza tam grupę, a nie tytuł planszówki: głosowania na gry nie ma.</p>
+        <p><strong>Can We Play? sprawdzi się, jeśli</strong> wasza grupa spotyka się regularnie, nikomu nie przeszkadza logowanie, a gra jest już ustalona.</p>
+        <h2 id="framadate">Framadate</h2>
+        <p>Framadate to darmowy serwis ankiet bez reklam, prowadzony przez francuską organizację non-profit Framasoft na otwartym oprogramowaniu (Pollaris, AGPL v3). Głosujący odpowiadają tak, w razie potrzeby albo nie bez zakładania konta; organizator podaje imię i adres e-mail. Data zamknięcia ankiety jest obowiązkowa, a ankiety są domyślnie przechowywane przez 180 dni. To narzędzie ogólnego przeznaczenia, bez niczego, co pomagałoby wybrać grę.</p>
+        <p><strong>Framadate sprawdzi się, jeśli</strong> chcesz zwykłej ankiety terminów w serwisie non-profit z otwartym kodem.</p>
+        <h2 id="when2meet">When2meet</h2>
+        <p>When2meet to minimalistyczna, darmowa siatka, na której każdy zaznacza godziny, w których jest dostępny, bez konta i bez adresu e-mail. Utrzymuje się z reklam. Działa na przedziałach godzin, a nie na całych dniach, i nie ma odpowiedzi „może”, terminu głosowania ani funkcji związanych z grami.</p>
+        <p><strong>When2meet sprawdzi się, jeśli</strong> potrzebujesz dokładnych godzin, które pasują wszystkim, na przykład przy sesji online.</p>
         <h2 id="meepletime">MeepleTime</h2>
         <p>MeepleTime bierze ankietę terminów w stylu Doodle i dodaje to, czego potrzebuje wieczór gier. Każdy uczestnik ankiety może proponować gry z podpowiedziami z BoardGameGeek i głosować na wszystkie, w które chętnie zagra; prowadząca gra pojawia się obok zwycięskiego terminu. Możesz ustawić minimalną i maksymalną liczbę graczy, dzięki czemu przy każdej dacie widać, czy zbierze się komplet, a opcjonalny termin głosowania sam zamyka ankietę. Widok dostępności grupy cieniuje każdą datę według liczby osób, które mogą przyjść, a tabela pokazuje odpowiedzi wszystkich obok siebie.</p>
         <p>Jest darmowy, bez reklam i bez płatnej wersji, działa po polsku i po angielsku, a jego kod jest otwarty (GPL-3). Dwa uczciwe ograniczenia: ankieta proponuje całe dni, a nie konkretne godziny, i nie ma eksportu do kalendarza.</p>
         <p><strong>MeepleTime sprawdzi się, jeśli</strong> planujesz wieczór planszówkowy i chcesz ustalić termin, grę i skład w jednym miejscu.</p>
+        <p>Więcej szczegółów znajdziesz w dwóch bezpośrednich porównaniach: <a href="/pl/poradniki/meepletime-czy-rallly/">MeepleTime czy Rallly</a> oraz <a href="/pl/poradniki/meepletime-czy-eventmoot/">MeepleTime czy EventMoot</a>.</p>
         <h2 id="zrodla">Źródła</h2>
         <ol class="sources">
         <li>Doodle, plany i cennik: <a href="https://doodle.com/en/premium">https://doodle.com/en/premium</a></li>
@@ -573,6 +604,17 @@
         <li>Rallly, kod źródłowy i licencja: <a href="https://github.com/lukevella/rallly">https://github.com/lukevella/rallly</a></li>
         <li>Centrum pomocy WhatsApp, ankiety: <a href="https://faq.whatsapp.com/796470361614974">https://faq.whatsapp.com/796470361614974</a></li>
         <li>Centrum pomocy Messengera, ankiety: <a href="https://www.facebook.com/help/messenger-app/627307411210372">https://www.facebook.com/help/messenger-app/627307411210372</a></li>
+        <li>EventMoot, ankieta na wieczór planszówkowy: <a href="https://eventmoot.com/board-game-night-poll">https://eventmoot.com/board-game-night-poll</a></li>
+        <li>EventMoot, plany i limity: <a href="https://eventmoot.com/upgrade">https://eventmoot.com/upgrade</a></li>
+        <li>EventMoot, pierwsze kroki (konto do tworzenia wydarzeń): <a href="https://eventmoot.com/docs/getting-started">https://eventmoot.com/docs/getting-started</a></li>
+        <li>EventMoot, polityka prywatności (jak długo przechowywane są wydarzenia): <a href="https://eventmoot.com/privacy">https://eventmoot.com/privacy</a></li>
+        <li>Can We Play?, strona główna: <a href="https://canweplay.games/">https://canweplay.games/</a></li>
+        <li>Can We Play?, pomoc (logowanie, minimalna liczba graczy): <a href="https://canweplay.games/help">https://canweplay.games/help</a></li>
+        <li>Framadate, opis i ograniczenia: <a href="https://framadate.org/abc/en/">https://framadate.org/abc/en/</a></li>
+        <li>Framadate, formularz nowej ankiety (wymagana data zamknięcia): <a href="https://framadate.org/polls/new?type=date&flow=on">https://framadate.org/polls/new?type=date&flow=on</a></li>
+        <li>Pollaris (oprogramowanie Framadate), kod źródłowy i licencja: <a href="https://framagit.org/pollaris/pollaris">https://framagit.org/pollaris/pollaris</a></li>
+        <li>When2meet, informacje (darmowy, reklamy, bez danych kontaktowych): <a href="https://www.when2meet.com/?About">https://www.when2meet.com/?About</a></li>
+        <li>When2meet, formularz ankiety (przedziały godzin): <a href="https://www.when2meet.com/">https://www.when2meet.com/</a></li>
         </ol>
       </article>
       <aside class="toc" aria-label="W tym poradniku">
@@ -583,6 +625,10 @@
           <li><a href="#doodle">Doodle</a></li>
           <li><a href="#rallly">Rallly</a></li>
           <li><a href="#ankieta-na-grupowym-czacie">Ankieta na grupowym czacie</a></li>
+          <li><a href="#eventmoot">EventMoot</a></li>
+          <li><a href="#can-we-play">Can We Play?</a></li>
+          <li><a href="#framadate">Framadate</a></li>
+          <li><a href="#when2meet">When2meet</a></li>
           <li><a href="#meepletime">MeepleTime</a></li>
           <li><a href="#zrodla">Źródła</a></li>
         </ol>
@@ -599,6 +645,16 @@
         <a class="card" href="/pl/poradniki/jak-umowic-sie-na-planszowki/">
           <h3>Jak umówić się na planszówki</h3>
           <p>Siedem kroków od „kiedy wam pasuje?” do wieczoru, na który przyjdą wszyscy.</p>
+          <span class="more">Przeczytaj poradnik</span>
+        </a>
+        <a class="card" href="/pl/poradniki/meepletime-czy-rallly/">
+          <h3>MeepleTime czy Rallly</h3>
+          <p>Ankieta spotkań i ankieta na planszówki obok siebie.</p>
+          <span class="more">Przeczytaj poradnik</span>
+        </a>
+        <a class="card" href="/pl/poradniki/meepletime-czy-eventmoot/">
+          <h3>MeepleTime czy EventMoot</h3>
+          <p>Dwie ankiety na planszówki z głosowaniem na gry, uczciwie porównane.</p>
           <span class="more">Przeczytaj poradnik</span>
         </a>
         <a class="card" href="/pl/poradniki/jak-wybrac-gre-na-wieczor-planszowkowy/">

@@ -69,7 +69,7 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 30 | Finalize nudges + stats split | 7 | not started |
 | 31 | SEO tech batch      | 7     | in review   |
 | 32 | Voter link + poll link previews | 7 | in review   |
-| 33 | Competitor comparison pages | 7 | not started |
+| 33 | Competitor comparison pages | 7 | in review   |
 | 34 | Guides: RPG sessions, regular group | 7 | not started |
 
 ## Phase 1: Poll lifecycle (foundations)
@@ -1506,11 +1506,24 @@ the poll title may appear in chat previews. This deliberately reverses the
 
 ### 33. Competitor comparison pages (added 18 Dec 2026 on Adam's request)
 
-Status: not started. Extend the Doodle-alternative guide with the tools
-ChatGPT recommends today (EventMoot, Can We Play?, Framadate,
-When2meet), and add head-to-head pages against Rallly and EventMoot,
-EN and PL. Every claim from the vendor's own pages, dated; say
-honestly where each tool is better.
+Status: in review (18 Dec 2026). Extend the Doodle-alternative guide
+with the tools ChatGPT recommends today (EventMoot, Can We Play?,
+Framadate, When2meet), and add head-to-head pages against Rallly and
+EventMoot, EN and PL. Every claim from the vendor's own pages, dated;
+say honestly where each tool is better.
+- Research (vendor pages only, 18 Dec 2026):
+  projects/meppletime/seo-geo-2026-12-18/competitors.md (outside the
+  repo). EventMoot is the closest tool (date poll plus a game poll;
+  organizer account, 5 events a month on free, no BoardGameGeek or
+  player counts found, English only seen). Can We Play? is a
+  sign-in-only availability calendar without game voting.
+- Built: the comparison guide's table gains an EventMoot column and
+  the page gains short sections on EventMoot, Can We Play?, Framadate
+  and When2meet; new guides `vsrallly` (/guides/meepletime-vs-rallly/,
+  /pl/poradniki/meepletime-czy-rallly/) and `vseventmoot`
+  (/guides/meepletime-vs-eventmoot/, /pl/poradniki/meepletime-czy-eventmoot/)
+  with their own source lists. Two-tool tables (`table.compare.pair`)
+  fit a 390 px phone without sideways scrolling.
 
 ### 34. Guides: tabletop RPG sessions and a regular game group (added 18 Dec 2026 on Adam's request)
 
@@ -1873,3 +1886,4 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
 - 18 Dec 2026: features 31 to 34 added from the 17 Dec SEO/GEO audit
   (Adam chose all four); feature 31 (SEO tech batch) in review.
 - 18 Dec 2026: feature 32 (voter link and poll link previews) in review.
+- 18 Dec 2026: feature 33 (competitor comparison pages) in review.

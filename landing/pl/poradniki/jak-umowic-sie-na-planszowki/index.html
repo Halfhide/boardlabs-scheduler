@@ -453,6 +453,8 @@
     .compare tbody th { background: var(--surface); box-shadow: 1px 0 0 rgb(32 30 29 / 0.12); }
     .compare thead th:first-child { background: var(--ground); }
     .swipe-hint { display: none; font-size: 14px; color: var(--neutral-700); margin: 0 0 6px; }
+    /* Two-tool tables (head-to-head pages) fit a phone without sideways scrolling */
+    table.compare.pair { min-width: 0; }
     .checked { font-size: 14px; color: var(--neutral-700); }
     .sources { font-size: 14.5px; }
     .sources li { overflow-wrap: anywhere; }
@@ -481,6 +483,10 @@
     }
     @media (max-width: 640px) {
       .swipe-hint { display: block; }
+      table.compare.pair { font-size: 13.5px; table-layout: fixed; }
+      .compare.pair th, .compare.pair td { padding: 9px 7px; overflow-wrap: anywhere; }
+      .compare.pair tbody th, .compare.pair thead th:first-child { position: static; min-width: 0; width: 31%; }
+      .compare.pair tbody th { font-size: 13px; }
       footer .foot-spacer { flex-basis: 100%; height: 0; margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -562,7 +568,17 @@
         <div class="cards">
         <a class="card" href="/pl/poradniki/alternatywa-dla-doodle-do-planszowek/">
           <h3>Alternatywa dla Doodle do planszówek</h3>
-          <p>Jak MeepleTime wypada na tle Doodle, Rallly i ankiet na czacie.</p>
+          <p>Jak MeepleTime wypada na tle Doodle, Rallly, EventMoot i innych.</p>
+          <span class="more">Przeczytaj poradnik</span>
+        </a>
+        <a class="card" href="/pl/poradniki/meepletime-czy-rallly/">
+          <h3>MeepleTime czy Rallly</h3>
+          <p>Ankieta spotkań i ankieta na planszówki obok siebie.</p>
+          <span class="more">Przeczytaj poradnik</span>
+        </a>
+        <a class="card" href="/pl/poradniki/meepletime-czy-eventmoot/">
+          <h3>MeepleTime czy EventMoot</h3>
+          <p>Dwie ankiety na planszówki z głosowaniem na gry, uczciwie porównane.</p>
           <span class="more">Przeczytaj poradnik</span>
         </a>
         <a class="card" href="/pl/poradniki/jak-wybrac-gre-na-wieczor-planszowkowy/">
