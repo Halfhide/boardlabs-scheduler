@@ -49,11 +49,20 @@ function setMeta(html, attr, name, value) {
   return tag.test(html) ? html.replace(tag, `$1${value}$2`) : html.replace('</head>', `    <meta ${attr}="${name}" content="${value}" />\n  </head>`);
 }
 
-// Puts the poll into the app's index.html. Without a title (unknown or
-// unreadable poll) the page keeps the app's own generic tags.
+// A title with a web address is most likely link spam (seen 18 Dec
+// 2026: a poll titled with a URL). Its preview stays generic, so the
+// app never advertises someone else's site in a chat preview.
+const LINK_LIKE = /(https?:\/\/|www\.)|\b[a-z0-9-]+\.(com|net|org|info|biz|io|co|xyz|top|site|online|shop|store|ru|pl|de|uk|me|app|dev|link|click|today)\b/i;
+export function containsLink(title) {
+  return LINK_LIKE.test(title);
+}
+
+// Puts the poll into the app's index.html. Without a usable title
+// (unknown or unreadable poll, or a title with a web address) the page
+// keeps the app's own generic tags.
 export function previewHtml(shell, { title, pollUrl }) {
   let html = setMeta(shell, 'property', 'og:url', escapeHtml(pollUrl));
-  if (!title) return html;
+  if (!title || containsLink(title)) return html;
   const copy = COPY[titleLanguage(title)];
   const heading = escapeHtml(copy.title(title));
   const description = escapeHtml(copy.description);

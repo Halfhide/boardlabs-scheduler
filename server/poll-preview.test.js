@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 vi.mock('firebase-admin/app', () => ({ getApps: () => [{}], initializeApp: vi.fn(), cert: vi.fn() }));
 vi.mock('firebase-admin/firestore', () => ({ getFirestore: () => ({}) }));
-import { appShell, pollPath, pollPreviewHandler, previewHtml, resetShellCache, titleLanguage } from './poll-preview.mjs';
+import { appShell, containsLink, pollPath, pollPreviewHandler, previewHtml, resetShellCache, titleLanguage } from './poll-preview.mjs';
 
 const SHELL = `<!doctype html>
 <html lang="en">
@@ -31,6 +31,17 @@ it('guesses Polish from Polish letters or common words, English otherwise', () =
   expect(titleLanguage('Poker night')).toBe('en');
   expect(titleLanguage('Game night in January')).toBe('en');
   expect(titleLanguage('Can I bring a friend?')).toBe('en');
+});
+
+it('treats titles with a web address as link spam and keeps the generic preview', () => {
+  for (const spam of ['https://copypastesymbolshub.com/ \u2014 Board game night: pick a date', 'www.example.org game night', 'Cheap pills at pills-shop.xyz', 'visit example.com now'])
+    expect(containsLink(spam)).toBe(true);
+  for (const fine of ['Catan 2.0 night', 'Mr. Jack and friends', 'Planszówki w piątek', 'Board Game December', 'Game Night(s) 14 - 31 December'])
+    expect(containsLink(fine)).toBe(false);
+  const html = previewHtml(SHELL, { title: 'https://copypastesymbolshub.com/ Board game night', pollUrl: 'https://app.meepletime.today/poll/v2_x' });
+  expect(html).toContain('<meta property="og:title" content="MeepleTime" />');
+  expect(html).toContain('<title>MeepleTime</title>');
+  expect(html).not.toContain('copypastesymbolshub');
 });
 
 it('accepts only real poll id shapes', () => {
