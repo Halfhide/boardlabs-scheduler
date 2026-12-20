@@ -77,14 +77,14 @@ try {
   await page.goto(`${base}/poll/v2_previewpoll00002?lang=en`);
   await page.waitForFunction(() => document.body.innerText.includes('Friday <games>'));
   const en = await planOwnLink(page);
-  assert.deepEqual(en, { href: 'https://www.meepletime.today/', text: 'Planning a game night of your own? See how MeepleTime works', target: '_blank', rel: 'noopener' });
+  assert.deepEqual(en, { href: 'https://www.meepletime.today/?utm_source=app&utm_medium=poll', text: 'Planning a game night of your own? See how MeepleTime works', target: '_blank', rel: 'noopener' });
   await shot(page, 'poll-en');
   pass('A voter sees "Planning a game night of your own? See how MeepleTime works", linking to the English website in a new tab');
 
   await page.goto(`${base}/poll/v2_previewpoll00001?lang=pl`);
   await page.waitForFunction(() => document.body.innerText.includes('Planszówki w piątek'));
   const pl = await planOwnLink(page);
-  assert.equal(pl.href, 'https://www.meepletime.today/pl/');
+  assert.equal(pl.href, 'https://www.meepletime.today/pl/?utm_source=app&utm_medium=poll');
   assert.equal(pl.text, 'Planujesz własny wieczór z planszówkami? Zobacz, jak działa MeepleTime');
   await shot(page, 'poll-pl');
   pass('In Polish the link text is Polish and leads to the Polish website');

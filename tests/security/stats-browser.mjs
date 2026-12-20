@@ -133,6 +133,13 @@ async function seed() {
       withGames: 2, withDeadline: 1, withLimits: 1, withComments: 2, games: [{ key: 't:catan', title: 'Catan', url: null, polls: 3, votes: 7 }] },
   };
   for (const [path, value] of Object.entries(polls)) await adminDb.doc(path).set(value);
+  // Feature 35: anonymous feedback answers
+  for (const entry of [
+    { kind: 'voter', answer: 'up', comment: '', lang: 'en', followUp: false, createdAt: new Date(Date.now() - 3600000) },
+    { kind: 'voter', answer: 'up', comment: 'Synthetic: voting took ten seconds', lang: 'en', followUp: true, createdAt: new Date(Date.now() - 3000000) },
+    { kind: 'voter', answer: 'down', comment: '', lang: 'pl', followUp: false, createdAt: new Date(Date.now() - 2000000) },
+    { kind: 'organizer', answer: 'yes', comment: 'Synthetic: please add reminders', lang: 'en', followUp: false, createdAt: new Date(Date.now() - 1000000) },
+  ]) await adminDb.collection('_feedback').add(entry);
 }
 
 try {
@@ -172,7 +179,7 @@ try {
 
   await emailSignIn(page, ADMIN);
   await page.waitForSelector('[data-testid="stats-page"]');
-  await page.waitForFunction(() => document.body.innerText.includes('No polls in the last 12 weeks yet.') && document.body.innerText.includes('No games suggested yet.'));
+  await page.waitForFunction(() => document.body.innerText.includes('No polls in the last 12 weeks yet.') && document.body.innerText.includes('No games suggested yet.') && document.body.innerText.includes('No feedback yet.'));
   assert.equal(await page.evaluate(() => document.title), 'Usage stats | MeepleTime');
   await shot(page, 'empty-en');
   pass('The admin sees the empty state before any poll exists');
@@ -193,12 +200,15 @@ try {
   assert.equal(report.since, '2025-06-02');
   assert.equal(report.weeks.at(-1).polls, 2);
   const body = JSON.stringify(report);
+  assert.deepEqual(report.feedback.counts, { voter: { up: 1, down: 1 }, organizer: { yes: 1, maybe: 0, no: 0 } });
+  assert.deepEqual(report.feedback.recent.map(r => r.comment), ['Synthetic: please add reminders', 'Synthetic: voting took ten seconds']);
   for (const secret of ['Synthetic stats poll', 'Synthetic a', 'org-1', 'org-guest', 'synthetic-token', '@example.test']) assert.ok(!body.includes(secret), secret);
-  pass('Counts merge stored history with live polls, rank games across BGG titles, and carry no names, titles or ids');
+  pass('Counts merge stored history with live polls, rank games across BGG titles, and carry no names, titles or ids; feedback counts first answers only and lists the newest comments');
 
   await clickText(page, 'Refresh');
   await page.waitForFunction(() => document.querySelector('[data-testid="stats-hero"]')?.textContent === '4');
   await page.waitForFunction(() => document.querySelector('[data-testid="stats-games"] tbody tr')?.textContent.includes('Catan'));
+  await page.waitForFunction(() => document.querySelector('[data-testid="stats-feedback"]')?.innerText.includes('Synthetic: please add reminders'));
   await shot(page, 'full-en');
   await clickText(page, 'Show these weeks as a table');
   await page.waitForFunction(() => document.querySelector('details[open] table'));
@@ -212,7 +222,7 @@ try {
 
   await page.goto(`${base}/stats?lang=pl`);
   await page.waitForFunction(() => document.querySelector('[data-testid="stats-hero"]')?.textContent === '4');
-  await page.waitForFunction(() => document.body.innerText.includes('Wieczory z wybranym terminem') && document.body.innerText.includes('z 8 ankiet (50%)'));
+  await page.waitForFunction(() => document.body.innerText.includes('Wieczory z wybranym terminem') && document.body.innerText.includes('z 8 ankiet (50%)') && document.body.innerText.includes('Najnowsze komentarze'));
   assert.equal(await page.evaluate(() => document.title), 'Statystyki | MeepleTime');
   await shot(page, 'full-pl');
   pass('The page is fully Polish with ?lang=pl');

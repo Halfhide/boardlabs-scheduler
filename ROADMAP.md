@@ -71,6 +71,7 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 32 | Voter link + poll link previews | 7 | done        |
 | 33 | Competitor comparison pages | 7 | done        |
 | 34 | Guides: RPG sessions, regular group | 7 | done        |
+| 35 | Feedback prompts + sharing | 7 | in review   |
 
 ## Phase 1: Poll lifecycle (foundations)
 
@@ -1566,6 +1567,38 @@ questions, links to and from the related guides.
   are typed in). Guide order is now how-to guides first, then the
   comparisons.
 
+### 35. Feedback prompts and easier sharing (added 20 Dec 2026 on Adam's request)
+
+Status: in review (20 Dec 2026). Adam: "since we are seeing first
+traffic ... some super simple mechanism that will allow me to gather
+feedback, and will allow people to easily spread the app"; he chose all
+of it including the phone share menu.
+- Feedback (anonymous: no name, account or poll is sent or stored):
+  - Voters, right below the calendar after their first vote: "Was
+    voting easy?" 👍 / 👎; organizers, at the top of their poll once
+    every date has passed: "Will you use MeepleTime for your next game
+    night?" Yes / Maybe / No. One tap stores the answer; an optional
+    comment follows as a follow-up entry (not counted twice). Answered
+    or dismissed ("Not now") prompts stay away (localStorage).
+  - `POST /api/feedback` (server/feedback-handler.mjs, feedback.mjs):
+    app origins only, no previews, App Check, no sign-in token, strict
+    fields; stored in the server-only `_feedback` collection; deleted
+    after 12 months by the nightly expiry job. No Firestore rules change.
+  - /stats shows counts per answer and the 20 newest comments.
+  - Privacy page: one sentence (EN/PL).
+- Sharing:
+  - "🔗 Share poll" opens the phone's share menu on touch devices
+    (navigator.share) and elsewhere copies an invitation: "Vote on our
+    next game night: <title> <link>" (PL: "Zagłosuj na termin naszych
+    planszówek: ..."). With the link previews from feature 32 the chat
+    shows the title too.
+  - The voters' "See how MeepleTime works" link carries
+    `utm_source=app&utm_medium=poll`; the website's Vercel Analytics
+    also lists app.meepletime.today as a referrer.
+- Tests: server/feedback.test.js; emulator suite
+  tests/security/feedback-share-browser.mjs; stats-browser covers the
+  feedback section.
+
 ## Rejected features (do not build unless Adam changes his mind)
 
 - Time slots (time-of-day options): rejected 15 Jul 2026.
@@ -1574,6 +1607,9 @@ questions, links to and from the related guides.
   15 Jul 2026.
   Exception: per-poll link previews (OG tags on poll links) were
   chosen by Adam on 18 Dec 2026 as feature 32.
+  Exception: the phone's own share menu on the poll's Share button was
+  chosen by Adam on 20 Dec 2026 as feature 35 (no QR or app-specific
+  buttons).
 - Dark mode: rejected 15 Jul 2026.
 - Dashboard as the main view: rejected 29 Jul 2026. Link-first app,
   few active polls per user, homepage list already covers the need;
@@ -1937,3 +1973,5 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
   18 sitemap URLs). Features 31 to 34 from the 17 Dec SEO/GEO audit are
   all live; the off-site part of the audit (listings, announcement)
   waits for Adam.
+- 20 Dec 2026: feature 35 (feedback prompts and easier sharing) added on
+  Adam's request and in review.

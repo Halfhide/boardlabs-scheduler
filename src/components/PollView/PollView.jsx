@@ -25,7 +25,8 @@ import {
   deletePoll,
   getLeadingGame,
   groupVotesByResponse,
-  voteWeight
+  voteWeight,
+  findUserVote
 } from '../../utils/pollHelpers';
 import { useAuth } from '../../auth/useAuth';
 import { sortDates, formatDate } from '../../utils/dateHelpers';
@@ -39,6 +40,7 @@ import Results from '../Results/Results';
 import { diceRoll } from '../../utils/diceRoll';
 import { useTranslation } from '../../i18n/useTranslation';
 import Ivy from '../../ivy/Ivy';
+import FeedbackPrompt from './FeedbackPrompt';
 
 // Guests ride along in attendee lists and counts (feature 17)
 const playerCount = (votes) => votes.reduce((n, v) => n + voteWeight(v), 0);
@@ -122,9 +124,22 @@ function PollView() {
     await addComment(pollId, dateId, { id: voterId, name: voterName, uid: voterUid }, text);
   };
 
-  const handleCopyLink = async () => {
+  // Share (feature 35): phones open their own share menu (WhatsApp,
+  // Messenger, ...); elsewhere the button copies a ready invitation with
+  // the link, so it reads as an invite when pasted into any chat.
+  const handleShare = async () => {
+    const text = t('shareInviteText', { title: poll.title });
+    const touch = typeof navigator.share === 'function' && window.matchMedia?.('(pointer: coarse)').matches;
+    if (touch) {
+      try {
+        await navigator.share({ title: poll.title, text, url: pollUrl });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
     try {
-      await navigator.clipboard.writeText(pollUrl);
+      await navigator.clipboard.writeText(`${text} ${pollUrl}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
@@ -198,6 +213,11 @@ function PollView() {
     ? sortedDates.find((d) => d.id === poll.finalizedDateId) ?? null
     : null;
   const isClosed = !!poll.closed || deadlinePassed || !!finalizedDate;
+  // Feedback prompts (feature 35): voters after their first vote,
+  // organizers once every proposed date has passed
+  const hasVoted = sortedDates.some((d) => findUserVote(d.votes ?? [], voterId, voterName, voterUid));
+  const lastDate = sortedDates.at(-1)?.date ?? null;
+  const datesPassed = !!lastDate && lastDate < format(now, 'yyyy-MM-dd');
   const finalizedVotes = finalizedDate
     ? groupVotesByResponse(finalizedDate.votes)
     : null;
@@ -214,13 +234,15 @@ function PollView() {
 
           {/* Subtle Share Button */}
           <button
-            onClick={handleCopyLink}
+            onClick={handleShare}
             className="text-sm text-terra-700 hover:text-terra-800 font-medium px-3 py-1 rounded-full hover:bg-terra/10 transition-colors"
           >
             {copied ? t('copied') : t('sharePoll')}
           </button>
         </div>
       </div>
+
+      {isCreator && datesPassed && <FeedbackPrompt kind="organizer" storageKey={`meepletime-feedback-organizer:${pollId}`} />}
 
       {/* Finalized banner - the decision everyone came for */}
       {finalizedDate && (
@@ -400,6 +422,8 @@ function PollView() {
         />
       </div>
 
+      {!isCreator && hasVoted && <FeedbackPrompt kind="voter" storageKey="meepletime-feedback-voter" />}
+
       {/* Doodle-style availability matrix */}
       <VoteMatrix
         dates={sortedDates}
@@ -443,7 +467,7 @@ function PollView() {
         <p className="text-center text-sm text-neutral-700 pt-2">
           {t('planOwnPrompt')}{' '}
           <a
-            href={lang === 'pl' ? 'https://www.meepletime.today/pl/' : 'https://www.meepletime.today/'}
+            href={`https://www.meepletime.today/${lang === 'pl' ? 'pl/' : ''}?utm_source=app&utm_medium=poll`}
             target="_blank"
             rel="noopener"
             className="font-semibold text-terra-700 underline underline-offset-2 hover:text-terra-800"
