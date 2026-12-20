@@ -457,6 +457,8 @@
     .compare tbody th { background: var(--surface); box-shadow: 1px 0 0 rgb(32 30 29 / 0.12); }
     .compare thead th:first-child { background: var(--ground); }
     .swipe-hint { display: none; font-size: 14px; color: var(--neutral-700); margin: 0 0 6px; }
+    /* Two-tool tables (head-to-head pages) fit a phone without sideways scrolling */
+    table.compare.pair { min-width: 0; }
     .checked { font-size: 14px; color: var(--neutral-700); }
     .sources { font-size: 14.5px; }
     .sources li { overflow-wrap: anywhere; }
@@ -485,6 +487,10 @@
     }
     @media (max-width: 640px) {
       .swipe-hint { display: block; }
+      table.compare.pair { font-size: 13.5px; table-layout: fixed; }
+      .compare.pair th, .compare.pair td { padding: 9px 7px; overflow-wrap: anywhere; }
+      .compare.pair tbody th, .compare.pair thead th:first-child { position: static; min-width: 0; width: 31%; }
+      .compare.pair tbody th { font-size: 13px; }
       footer .foot-spacer { flex-basis: 100%; height: 0; margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -568,7 +574,17 @@
         </a>
         <a class="card" href="/guides/doodle-alternative-for-board-game-groups/">
           <h3>A Doodle alternative for game nights</h3>
-          <p>How MeepleTime compares with Doodle, Rallly and chat polls.</p>
+          <p>How MeepleTime compares with Doodle, Rallly, EventMoot and others.</p>
+          <span class="more">Read the guide</span>
+        </a>
+        <a class="card" href="/guides/meepletime-vs-rallly/">
+          <h3>MeepleTime vs Rallly</h3>
+          <p>A meeting poll and a game night poll, side by side.</p>
+          <span class="more">Read the guide</span>
+        </a>
+        <a class="card" href="/guides/meepletime-vs-eventmoot/">
+          <h3>MeepleTime vs EventMoot</h3>
+          <p>Two game night polls with a game vote, compared honestly.</p>
           <span class="more">Read the guide</span>
         </a>
         </div>
