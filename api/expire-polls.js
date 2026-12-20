@@ -19,6 +19,7 @@
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldPath } from 'firebase-admin/firestore';
 import { createStatsAccumulator, saveWeeklySnapshot } from '../server/stats.mjs';
+import { expireFeedback } from '../server/feedback.mjs';
 
 const BATCH_LIMIT = 500; // Firestore's max writes per batch
 
@@ -102,13 +103,23 @@ export default async function handler(req, res) {
       statsWeeks = 'failed';
     }
 
+    // Anonymous feedback answers (feature 35) are kept for 12 months
+    let feedbackDeleted;
+    try {
+      feedbackDeleted = await expireFeedback(db, now);
+    } catch (err) {
+      console.error('Feedback expiry failed:', err?.code || err?.name || 'error');
+      feedbackDeleted = 'failed';
+    }
+
     send(200, {
       scanned,
       deleted: expiredIds.length,
       deletedIds: expiredIds,
       cutoff,
       months,
-      statsWeeks
+      statsWeeks,
+      feedbackDeleted
     });
   } catch (err) {
     console.error('Poll expiry failed:', err);

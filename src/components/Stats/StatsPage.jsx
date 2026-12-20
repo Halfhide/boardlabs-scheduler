@@ -185,6 +185,11 @@ function StatsReport({ report, refreshing, stale, onRefresh }) {
       </section>
 
       <section className={card}>
+        <h3 className={`${sectionTitle} mb-4`}>{t('statsFeedbackTitle')}</h3>
+        <FeedbackSummary feedback={report.feedback} f={f} />
+      </section>
+
+      <section className={card}>
         <h3 className={`${sectionTitle} mb-2`}>{t('statsVisitsTitle')}</h3>
         <p className="text-neutral-800">{t('statsVisitsBody')}</p>
         <div className="flex flex-wrap gap-3 mt-4">
@@ -344,6 +349,49 @@ function WeeklyChart({ weeks, f }) {
         </div>
       </details>
     </figure>
+  );
+}
+
+// Feature 35: anonymous one-tap answers from voters and organizers
+function FeedbackSummary({ feedback, f }) {
+  const { t } = useTranslation();
+  const counts = feedback?.counts ?? { voter: { up: 0, down: 0 }, organizer: { yes: 0, maybe: 0, no: 0 } };
+  const recent = feedback?.recent ?? [];
+  const label = { up: 'feedbackVoterYes', down: 'feedbackVoterNo', yes: 'feedbackOrgYes', maybe: 'feedbackOrgMaybe', no: 'feedbackOrgNo' };
+  const total = Object.values(counts.voter).concat(Object.values(counts.organizer)).reduce((a, b) => a + b, 0);
+  if (!total && !recent.length) return <p className="text-neutral-800" data-testid="stats-feedback">{t('statsFeedbackNone')}</p>;
+  return (
+    <div data-testid="stats-feedback" className="space-y-5">
+      <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
+        <div>
+          <p className="text-sm font-semibold text-neutral-800">{t('statsFeedbackVoters')}</p>
+          <dl className="flex flex-wrap gap-x-6 gap-y-2 mt-2">
+            {Object.entries(counts.voter).map(([answer, n]) => <Figure key={answer} label={t(label[answer])} value={f.n(n)} />)}
+          </dl>
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-neutral-800">{t('statsFeedbackOrganizers')}</p>
+          <dl className="flex flex-wrap gap-x-6 gap-y-2 mt-2">
+            {Object.entries(counts.organizer).map(([answer, n]) => <Figure key={answer} label={t(label[answer])} value={f.n(n)} />)}
+          </dl>
+        </div>
+      </div>
+      {recent.length > 0 && (
+        <div>
+          <p className="text-sm font-semibold text-neutral-800 mb-2">{t('statsFeedbackComments')}</p>
+          <ul className="space-y-2">
+            {recent.map((entry, i) => (
+              <li key={`${entry.day}-${i}`} className="bg-ground rounded-md p-3">
+                <p className="text-ink break-words">{entry.comment}</p>
+                <p className="text-xs text-neutral-700 mt-1">
+                  {entry.day} · {t(entry.kind === 'voter' ? 'statsFeedbackVoterKind' : 'statsFeedbackOrgKind')} · {t(label[entry.answer])} · {entry.lang.toUpperCase()}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }
 

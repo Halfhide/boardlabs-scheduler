@@ -6,6 +6,7 @@
 import { FieldPath } from 'firebase-admin/firestore';
 import { adminAuth, adminCheck, adminDb, emulatorMode } from './admin.mjs';
 import { buildReport, createStatsAccumulator, forEachPoll, listAllUsers, mergeWeeks, readStoredWeeks } from './stats.mjs';
+import { readFeedback } from './feedback.mjs';
 
 export function adminEmails() {
   return (process.env.STATS_ADMIN_EMAILS || '').split(',').map(email => email.trim().toLowerCase()).filter(Boolean);
@@ -27,12 +28,13 @@ export async function isStatsAdmin(token) {
 
 export async function collectStats(now = Date.now()) {
   const accumulator = createStatsAccumulator(now);
-  const [, stored, users] = await Promise.all([
+  const [, stored, users, feedback] = await Promise.all([
     forEachPoll(adminDb, FieldPath.documentId(), poll => accumulator.add(poll)),
     readStoredWeeks(adminDb),
     listAllUsers(adminAuth),
+    readFeedback(adminDb),
   ]);
-  return buildReport({ weeks: mergeWeeks(stored, accumulator.weeks()), live: accumulator.live(), users, now });
+  return { ...buildReport({ weeks: mergeWeeks(stored, accumulator.weeks()), live: accumulator.live(), users, now }), feedback };
 }
 
 export async function statsHandler(req, res) {

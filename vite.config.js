@@ -64,7 +64,7 @@ export default defineConfig(({ mode }) => {
       envDir: false,
       define: { 'import.meta.env.VITE_MEPPLE_EMULATORS': JSON.stringify('true') },
       server: { host: '127.0.0.1', port: 15173, strictPort: true,
-        proxy: { '/api/trusted-': { target: 'http://127.0.0.1:15175' }, '/api/stats': { target: 'http://127.0.0.1:15175' } } },
+        proxy: { '/api/trusted-': { target: 'http://127.0.0.1:15175' }, '/api/stats': { target: 'http://127.0.0.1:15175' }, '/api/feedback': { target: 'http://127.0.0.1:15175' } } },
     } : {}),
   }
 })
