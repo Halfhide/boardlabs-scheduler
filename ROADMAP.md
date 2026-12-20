@@ -68,8 +68,8 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 29 | Rename to MeepleTime | 7    | done        |
 | 30 | Finalize nudges + stats split | 7 | not started |
 | 31 | SEO tech batch      | 7     | done        |
-| 32 | Voter link + poll link previews | 7 | in review   |
-| 33 | Competitor comparison pages | 7 | in review   |
+| 32 | Voter link + poll link previews | 7 | done        |
+| 33 | Competitor comparison pages | 7 | done        |
 | 34 | Guides: RPG sessions, regular group | 7 | not started |
 
 ## Phase 1: Poll lifecycle (foundations)
@@ -1495,7 +1495,10 @@ IndexNow item from section 5:
 
 ### 32. Voter link and poll link previews (added 18 Dec 2026 on Adam's request)
 
-Status: in review (18 Dec 2026). Adam chose it on 18 Dec 2026 and said
+Status: done (live 18 Dec 2026, PR #24, 8e00045; link-spam guard in a
+follow-up PR on 20 Dec). Checked on production on 20 Dec: WhatsApp and
+Facebook user agents get the preview page (og:url filled in, noindex),
+a normal browser gets the plain app. Adam chose it on 18 Dec 2026 and said
 the poll title may appear in chat previews. This deliberately reverses the
 "OG tags" part of the 15 Jul 2026 rejection below, for poll links only.
 - Poll pages: a light "Plan your own game night" link to the website,
@@ -1513,6 +1516,9 @@ the poll title may appear in chat previews. This deliberately reverses the
   mistaken for a robot still gets the app. Wording is English or Polish,
   guessed from the title (polls store no language). Unknown polls keep
   the generic tags. Shared caches may keep a preview for 5 minutes.
+- A title containing a web address (link spam; one such poll was seen
+  on 18 Dec 2026) keeps the generic preview, so the app never shows
+  someone else's site in a chat preview.
 - Poll pages show non-creators "Planning a game night of your own? See
   how MeepleTime works" (PL too), linking to the website in a new tab.
 - The privacy page says chat apps may fetch the poll title for previews.
@@ -1523,7 +1529,8 @@ the poll title may appear in chat previews. This deliberately reverses the
 
 ### 33. Competitor comparison pages (added 18 Dec 2026 on Adam's request)
 
-Status: in review (18 Dec 2026). Extend the Doodle-alternative guide
+Status: done (live 20 Dec 2026, PR #25, e818a6f; IndexNow answered 200
+for all 14 sitemap URLs). Extend the Doodle-alternative guide
 with the tools ChatGPT recommends today (EventMoot, Can We Play?,
 Framadate, When2meet), and add head-to-head pages against Rallly and
 EventMoot, EN and PL. Every claim from the vendor's own pages, dated;
@@ -1909,3 +1916,8 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
   202 on the first production run.
 - 18 Dec 2026: feature 32 (voter link and poll link previews) in review.
 - 18 Dec 2026: feature 33 (competitor comparison pages) in review.
+- 20 Dec 2026: feature 32 done (live since 18 Dec, routing checked on
+  production); follow-up: poll titles with a web address keep the
+  generic preview.
+- 20 Dec 2026: feature 33 done (live since 20 Dec, PR #25; IndexNow
+  answered 200 for the 14 sitemap URLs including the new pages).

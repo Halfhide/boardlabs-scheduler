@@ -68,6 +68,8 @@ try {
     args: ['--disable-background-networking', '--no-first-run'] });
   await adminDb.doc('pollsV2/v2_previewpoll00001').set({ schemaVersion: 2, id: 'v2_previewpoll00001', ownerUid: 'synthetic-owner', title: 'Planszówki w piątek',
     createdAt: Timestamp.now(), closed: false, games: [], dates: [{ id: 'date0', date: '2027-01-08', votes: [], comments: [] }] });
+  await adminDb.doc('pollsV2/v2_previewpoll00003').set({ schemaVersion: 2, id: 'v2_previewpoll00003', ownerUid: 'synthetic-owner', title: 'https://spam.example.com/ Board game night',
+    createdAt: Timestamp.now(), closed: false, games: [], dates: [{ id: 'date0', date: '2027-01-08', votes: [], comments: [] }] });
   await adminDb.doc('pollsV2/v2_previewpoll00002').set({ schemaVersion: 2, id: 'v2_previewpoll00002', ownerUid: 'synthetic-owner', title: 'Friday <games> & "snacks"',
     createdAt: Timestamp.now(), closed: false, games: [], dates: [{ id: 'date0', date: '2027-01-08', votes: [], comments: [] }] });
 
@@ -111,7 +113,10 @@ try {
   const invalid = await fetch(`${api}/api/poll-preview?id=..%2F..%2Fsecrets`);
   assert.equal(invalid.status, 200);
   assert.equal(meta(await invalid.text(), 'property', 'og:url'), 'https://app.meepletime.today/');
-  pass('Unknown or malformed poll links keep the generic MeepleTime preview');
+  const spam = await (await fetch(`${api}/api/poll-preview?id=v2_previewpoll00003`)).text();
+  assert.equal(meta(spam, 'property', 'og:title'), 'MeepleTime');
+  assert.ok(!spam.includes('spam.example.com'), 'a link in the title never reaches the preview');
+  pass('Unknown or malformed poll links keep the generic MeepleTime preview, and so does a poll whose title contains a web address');
 
   const unexpected = issues.filter(i => i.kind !== 'blocked-external');
   await writeFile(`${out}/poll-preview-check.json`, JSON.stringify({ testedAt: new Date().toISOString(), checks, shots, issues }, null, 2) + '\n');
