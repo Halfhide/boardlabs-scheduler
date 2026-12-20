@@ -70,7 +70,7 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 31 | SEO tech batch      | 7     | done        |
 | 32 | Voter link + poll link previews | 7 | done        |
 | 33 | Competitor comparison pages | 7 | done        |
-| 34 | Guides: RPG sessions, regular group | 7 | not started |
+| 34 | Guides: RPG sessions, regular group | 7 | in review   |
 
 ## Phase 1: Poll lifecycle (foundations)
 
@@ -1551,10 +1551,19 @@ say honestly where each tool is better.
 
 ### 34. Guides: tabletop RPG sessions and a regular game group (added 18 Dec 2026 on Adam's request)
 
-Status: not started. Two new guides, EN and PL: scheduling a tabletop
-RPG (D&D) session, and running a recurring weekly or monthly game
-group. Answer-first summary, FAQ JSON-LD only for real questions,
-links to and from the related guides.
+Status: in review (18 Dec 2026). Two new guides, EN and PL: scheduling
+a tabletop RPG (D&D) session, and running a recurring weekly or
+monthly game group. Answer-first summary, FAQ JSON-LD only for real
+questions, links to and from the related guides.
+- Built: `rpg` (/guides/how-to-schedule-a-dnd-session/,
+  /pl/poradniki/jak-umowic-sesje-rpg/) and `regular`
+  (/guides/how-to-run-a-regular-game-night/,
+  /pl/poradniki/jak-prowadzic-stala-grupe-planszowkowa/). No FAQ
+  JSON-LD (no real question list yet). The RPG guide says honestly
+  that online groups across time zones need a tool with time slots,
+  and that BoardGameGeek search covers board games only (other titles
+  are typed in). Guide order is now how-to guides first, then the
+  comparisons.
 
 ## Rejected features (do not build unless Adam changes his mind)
 
@@ -1916,6 +1925,8 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
   202 on the first production run.
 - 18 Dec 2026: feature 32 (voter link and poll link previews) in review.
 - 18 Dec 2026: feature 33 (competitor comparison pages) in review.
+- 18 Dec 2026: feature 34 (guides on RPG sessions and a regular game
+  group) in review.
 - 20 Dec 2026: feature 32 done (live since 18 Dec, routing checked on
   production); follow-up: poll titles with a web address keep the
   generic preview.
