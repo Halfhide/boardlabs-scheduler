@@ -70,7 +70,7 @@ features were proposed, 11 accepted, 4 rejected (see bottom).
 | 31 | SEO tech batch      | 7     | done        |
 | 32 | Voter link + poll link previews | 7 | done        |
 | 33 | Competitor comparison pages | 7 | done        |
-| 34 | Guides: RPG sessions, regular group | 7 | in review   |
+| 34 | Guides: RPG sessions, regular group | 7 | done        |
 
 ## Phase 1: Poll lifecycle (foundations)
 
@@ -1551,7 +1551,8 @@ say honestly where each tool is better.
 
 ### 34. Guides: tabletop RPG sessions and a regular game group (added 18 Dec 2026 on Adam's request)
 
-Status: in review (18 Dec 2026). Two new guides, EN and PL: scheduling
+Status: done (live 20 Dec 2026, PR #26, 60dd4bd; IndexNow answered 200
+for all 18 sitemap URLs). Two new guides, EN and PL: scheduling
 a tabletop RPG (D&D) session, and running a recurring weekly or
 monthly game group. Answer-first summary, FAQ JSON-LD only for real
 questions, links to and from the related guides.
@@ -1932,3 +1933,7 @@ prerequisites are resolved. PR #10 is superseded only after that merge.
   generic preview.
 - 20 Dec 2026: feature 33 done (live since 20 Dec, PR #25; IndexNow
   answered 200 for the 14 sitemap URLs including the new pages).
+- 20 Dec 2026: feature 34 done (live, IndexNow answered 200 for the
+  18 sitemap URLs). Features 31 to 34 from the 17 Dec SEO/GEO audit are
+  all live; the off-site part of the audit (listings, announcement)
+  waits for Adam.
