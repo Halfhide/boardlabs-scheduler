@@ -16,7 +16,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>A Doodle Alternative for Board Game Nights | MeepleTime</title>
-  <meta name="description" content="How MeepleTime compares with Doodle, Rallly and chat polls for planning board game nights: date voting, game voting, player counts and free-plan limits." />
+  <meta name="description" content="MeepleTime compared with Doodle, Rallly, EventMoot, Framadate, When2meet and chat polls for board game nights: date and game voting, player counts, free limits." />
   <link rel="canonical" href="https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/" />
   <link rel="alternate" hreflang="en" href="https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/" />
   <link rel="alternate" hreflang="pl" href="https://www.meepletime.today/pl/poradniki/alternatywa-dla-doodle-do-planszowek/" />
@@ -25,17 +25,17 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/" />
   <meta property="og:title" content="A Doodle Alternative for Board Game Nights | MeepleTime" />
-  <meta property="og:description" content="How MeepleTime compares with Doodle, Rallly and chat polls for planning board game nights: date voting, game voting, player counts and free-plan limits." />
+  <meta property="og:description" content="MeepleTime compared with Doodle, Rallly, EventMoot, Framadate, When2meet and chat polls for board game nights: date and game voting, player counts, free limits." />
   <meta property="og:image" content="https://www.meepletime.today/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="A Doodle Alternative for Board Game Nights | MeepleTime" />
-  <meta name="twitter:description" content="How MeepleTime compares with Doodle, Rallly and chat polls for planning board game nights: date voting, game voting, player counts and free-plan limits." />
+  <meta name="twitter:description" content="MeepleTime compared with Doodle, Rallly, EventMoot, Framadate, When2meet and chat polls for board game nights: date and game voting, player counts, free limits." />
   <meta name="twitter:image" content="https://www.meepletime.today/assets/og-card.png" />
   <meta property="article:published_time" content="2026-11-17" />
-  <meta property="article:modified_time" content="2026-12-17" />
+  <meta property="article:modified_time" content="2026-12-18" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,10 +44,10 @@
       "@type": "Article",
       "@id": "https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/#article",
       "headline": "A Doodle alternative built for board game nights",
-      "description": "How MeepleTime compares with Doodle, Rallly and chat polls for planning board game nights: date voting, game voting, player counts and free-plan limits.",
+      "description": "MeepleTime compared with Doodle, Rallly, EventMoot, Framadate, When2meet and chat polls for board game nights: date and game voting, player counts, free limits.",
       "inLanguage": "en",
       "datePublished": "2026-11-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://www.meepletime.today/guides/doodle-alternative-for-board-game-groups/",
       "image": "https://www.meepletime.today/assets/og-card.png",
       "author": {
@@ -64,6 +64,18 @@
         {
           "@type": "Thing",
           "name": "Rallly"
+        },
+        {
+          "@type": "Thing",
+          "name": "EventMoot"
+        },
+        {
+          "@type": "Thing",
+          "name": "Framadate"
+        },
+        {
+          "@type": "Thing",
+          "name": "When2meet"
         },
         {
           "@type": "Thing",
@@ -461,6 +473,8 @@
     .compare tbody th { background: var(--surface); box-shadow: 1px 0 0 rgb(32 30 29 / 0.12); }
     .compare thead th:first-child { background: var(--ground); }
     .swipe-hint { display: none; font-size: 14px; color: var(--neutral-700); margin: 0 0 6px; }
+    /* Two-tool tables (head-to-head pages) fit a phone without sideways scrolling */
+    table.compare.pair { min-width: 0; }
     .checked { font-size: 14px; color: var(--neutral-700); }
     .sources { font-size: 14.5px; }
     .sources li { overflow-wrap: anywhere; }
@@ -489,6 +503,10 @@
     }
     @media (max-width: 640px) {
       .swipe-hint { display: block; }
+      table.compare.pair { font-size: 13.5px; table-layout: fixed; }
+      .compare.pair th, .compare.pair td { padding: 9px 7px; overflow-wrap: anywhere; }
+      .compare.pair tbody th, .compare.pair thead th:first-child { position: static; min-width: 0; width: 31%; }
+      .compare.pair tbody th { font-size: 13px; }
       footer .foot-spacer { flex-basis: 100%; height: 0; margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -516,10 +534,10 @@
       <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">MeepleTime</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a><span aria-hidden="true">/</span><span aria-current="page">A Doodle alternative for game nights</span></div>
         <p class="kicker">Guide</p>
         <h1 class="page-title">A Doodle alternative built for board game nights</h1>
-        <p class="meta">Updated <time datetime="2026-12-17">17 December 2026</time> · 4 min read</p>
+        <p class="meta">Updated <time datetime="2026-12-18">18 December 2026</time> · 7 min read</p>
         <div class="tldr">
           <p class="tldr-label">In short</p>
-          <p>Doodle, Rallly and chat polls are built to find a date. A game group also needs to agree on what to play and whether enough players can come. MeepleTime runs the date poll the same way (one link, no accounts for voters, yes, maybe or no on each date) and adds game voting with BoardGameGeek search and player counts. It is free, with no ads and no paid tier.</p>
+          <p>Doodle, Rallly, Framadate, When2meet and chat polls are built to find a date. A game group also needs to agree on what to play and whether enough players can come. EventMoot is the one other tool we found with a game vote, but its organizer needs an account and its free plan has monthly limits. MeepleTime runs the date poll the same way (one link, no accounts, yes, maybe or no on each date) and adds game voting with BoardGameGeek search and player counts. It is free, with no ads and no paid tier.</p>
         </div>
         <p>If your group already uses Doodle or a poll in the group chat, you know the routine: someone lists dates, everyone ticks boxes, and the real questions start afterwards. What are we playing? Can six people play it? Who is actually coming? This page compares the common options for that job, based on each tool's own documentation.</p>
         <h2 id="what-a-game-night-poll-needs">What a game night poll needs</h2>
@@ -531,23 +549,23 @@
         <li><strong>A clear final answer.</strong> One date, one game, and a list of who is coming.</li>
         </ul>
         <h2 id="comparison-at-a-glance">Comparison at a glance</h2>
-        <p class="swipe-hint">Swipe the table sideways to see all four tools.</p>
+        <p class="swipe-hint">Swipe the table sideways to see all five tools.</p>
         <div class="table-scroll">
         <table class="compare">
-        <caption class="sr-only">MeepleTime, Doodle, Rallly and chat polls compared for planning a board game night</caption>
-        <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">MeepleTime</th><th scope="col">Doodle (free plan)</th><th scope="col">Rallly (free plan)</th><th scope="col">Chat poll (WhatsApp, Messenger)</th></tr></thead>
+        <caption class="sr-only">MeepleTime, Doodle, Rallly, EventMoot and chat polls compared for planning a board game night</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">MeepleTime</th><th scope="col">Doodle (free plan)</th><th scope="col">Rallly (free plan)</th><th scope="col">EventMoot (free plan)</th><th scope="col">Chat poll (WhatsApp, Messenger)</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Price</th><td class="us">Free, no paid tier</td><td>Free plan, paid Pro</td><td>Free plan, paid Pro</td><td>Free in the app</td></tr>
-        <tr><th scope="row">Voters need an account</th><td class="us">No</td><td>No</td><td>No</td><td>Must be in the chat</td></tr>
-        <tr><th scope="row">Yes, maybe or no on each date</th><td class="us">Yes</td><td>Yes ("if need be")</td><td>Yes ("if need be")</td><td>No, a pick from a list</td></tr>
-        <tr><th scope="row">Polls on the free plan</th><td class="us">No limit</td><td>One group poll</td><td>3 collecting votes at once</td><td>No limit</td></tr>
-        <tr><th scope="row">Suggest and vote on games</th><td class="us">Yes, with BoardGameGeek search</td><td>Not built in</td><td>Not built in</td><td>A separate poll</td></tr>
-        <tr><th scope="row">Player count per date</th><td class="us">Yes</td><td>Not built in</td><td>Not built in</td><td>No</td></tr>
-        <tr><th scope="row">How long polls are kept</th><td class="us">About a year after the last date</td><td>May be deleted when inactive</td><td>Deleted 30 days after the dates pass, if inactive</td><td>As long as the chat</td></tr>
+        <tr><th scope="row">Price</th><td class="us">Free, no paid tier</td><td>Free plan, paid Pro</td><td>Free plan, paid Pro</td><td>Free plan, paid Ent</td><td>Free in the app</td></tr>
+        <tr><th scope="row">Voters need an account</th><td class="us">No</td><td>No</td><td>No</td><td>No</td><td>Must be in the chat</td></tr>
+        <tr><th scope="row">Yes, maybe or no on each date</th><td class="us">Yes</td><td>Yes ("if need be")</td><td>Yes ("if need be")</td><td>Yes</td><td>No, a pick from a list</td></tr>
+        <tr><th scope="row">Polls on the free plan</th><td class="us">No limit</td><td>One group poll</td><td>3 collecting votes at once</td><td>5 events a month</td><td>No limit</td></tr>
+        <tr><th scope="row">Suggest and vote on games</th><td class="us">Yes, with BoardGameGeek search</td><td>Not built in</td><td>Not built in</td><td>A ranking of games the organizer lists</td><td>A separate poll</td></tr>
+        <tr><th scope="row">Player count per date</th><td class="us">Yes</td><td>Not built in</td><td>Not built in</td><td>Not in its documentation</td><td>No</td></tr>
+        <tr><th scope="row">How long polls are kept</th><td class="us">About a year after the last date</td><td>May be deleted when inactive</td><td>Deleted 30 days after the dates pass, if inactive</td><td>As long as the event exists</td><td>As long as the chat</td></tr>
         </tbody>
         </table>
         </div>
-        <p class="checked">Checked on 17 November 2026 against each vendor's own pages (sources below). Plans change, so check the current terms before you rely on a limit.</p>
+        <p class="checked">Checked against each vendor's own pages: Doodle and chat polls on 17 November 2026, the other tools on 18 December 2026 (sources below). Plans change, so check the current terms before you rely on a limit.</p>
         <h2 id="doodle">Doodle</h2>
         <p>Doodle is the name most people know, and its group poll handles the date part well: participants vote without an account and can answer "if need be". For a regular group the free plan is narrow, though. Doodle's plan page lists one group poll on the free plan, and its help center marks voting deadlines, participant limits and reminders as paid Professional features. An ad-free experience is also listed as a paid benefit. There is no built-in way to choose a game or check player counts.</p>
         <p><strong>Choose Doodle if</strong> you already pay for it at work, or you need time slots within a day rather than whole days.</p>
@@ -557,10 +575,23 @@
         <h2 id="a-poll-in-the-group-chat">A poll in the group chat</h2>
         <p>WhatsApp and Messenger polls are the quickest option when the group already lives in one chat. They are option polls, though: each person picks from a list, so there is no yes, maybe or no for each date, no overview of who can make which night, and choosing the game means a second poll. They work well for two or three people and an almost obvious date, and get messy beyond that.</p>
         <p><strong>Choose a chat poll if</strong> the group is small and the date is nearly settled.</p>
+        <h2 id="eventmoot">EventMoot</h2>
+        <p>EventMoot is the tool closest to MeepleTime: a scheduling app for D&amp;D, tabletop RPG and board game groups in which one event holds a date poll and a second poll for the game. Guests answer yes, maybe or no without an account, and the game poll can be a ranking in which first place scores the most points. It also has an optional voting deadline, reminders and a finalize step with a calendar file. The organizer needs an account, and the free plan allows 5 events a month with up to 20 attendees each; the paid Ent plan ($5 a month or $50 a year) adds recurring sessions and calendar sync. We found no BoardGameGeek search and no player count setting in its documentation, and the interface we saw is in English only.</p>
+        <p><strong>Choose EventMoot if</strong> you run a standing campaign or club and want reminders, calendar sync or a ranked game vote. <a href="/guides/meepletime-vs-eventmoot/">MeepleTime vs EventMoot</a> goes through the differences point by point.</p>
+        <h2 id="can-we-play">Can We Play?</h2>
+        <p>Can We Play? is a free, ad-free availability calendar for recurring tabletop RPG and board game groups. Instead of answering a new poll each time, players keep marking upcoming dates as available, maybe or unavailable, and the game master confirms a session, which then shows up in everyone's calendar. You can set a minimum number of players, and dates below it are flagged. Everyone, players included, signs in with Google or Discord, and a "game" there means a group rather than a board game title: there is no game vote.</p>
+        <p><strong>Choose Can We Play? if</strong> your group meets regularly, everyone is happy to sign in, and the game is already settled.</p>
+        <h2 id="framadate">Framadate</h2>
+        <p>Framadate is a free, ad-free poll service run by the French non-profit Framasoft on open-source software (Pollaris, AGPL v3). Voters answer yes, if needed or no without an account; the organizer gives a name and an email address. A closing date is required, and polls are kept for 180 days by default. It is a general-purpose tool with nothing for choosing a game.</p>
+        <p><strong>Choose Framadate if</strong> you want a non-profit, open-source service for an ordinary date poll.</p>
+        <h2 id="when2meet">When2meet</h2>
+        <p>When2meet is a minimal, free grid in which each person paints the hours they are available, with no account and no email address. It is supported by ads. It works in hour ranges rather than whole days and has no maybe answer, no deadline and no game features.</p>
+        <p><strong>Choose When2meet if</strong> you need the exact hours that overlap, for example for an online session.</p>
         <h2 id="meepletime">MeepleTime</h2>
         <p>MeepleTime takes the Doodle-style date poll and adds what game nights need. Anyone in the poll can suggest games with live BoardGameGeek search and vote for every game they would enjoy; the leading game appears next to the winning date. You can set a minimum and maximum player count, so each date shows whether enough people can play, and an optional voting deadline closes the poll on its own. A group availability view shades each date by how many people can come, and a table shows everyone's answers side by side.</p>
         <p>It is free, with no ads and no paid tier, works in English and Polish, and its code is open source (GPL-3). Two honest limits: polls offer whole days rather than time slots, and there is no calendar export.</p>
         <p><strong>Choose MeepleTime if</strong> you are planning a board game night and want the date, the game and the head count settled in one place.</p>
+        <p>Two head-to-head comparisons go into more detail: <a href="/guides/meepletime-vs-rallly/">MeepleTime vs Rallly</a> and <a href="/guides/meepletime-vs-eventmoot/">MeepleTime vs EventMoot</a>.</p>
         <h2 id="sources">Sources</h2>
         <ol class="sources">
         <li>Doodle, plans and pricing: <a href="https://doodle.com/en/premium">https://doodle.com/en/premium</a></li>
@@ -573,6 +604,17 @@
         <li>Rallly, source code and license: <a href="https://github.com/lukevella/rallly">https://github.com/lukevella/rallly</a></li>
         <li>WhatsApp Help Center, polls: <a href="https://faq.whatsapp.com/796470361614974">https://faq.whatsapp.com/796470361614974</a></li>
         <li>Messenger Help Center, polls: <a href="https://www.facebook.com/help/messenger-app/627307411210372">https://www.facebook.com/help/messenger-app/627307411210372</a></li>
+        <li>EventMoot, board game night poll: <a href="https://eventmoot.com/board-game-night-poll">https://eventmoot.com/board-game-night-poll</a></li>
+        <li>EventMoot, plans and limits: <a href="https://eventmoot.com/upgrade">https://eventmoot.com/upgrade</a></li>
+        <li>EventMoot, getting started (account to create events): <a href="https://eventmoot.com/docs/getting-started">https://eventmoot.com/docs/getting-started</a></li>
+        <li>EventMoot, privacy policy (how long events are kept): <a href="https://eventmoot.com/privacy">https://eventmoot.com/privacy</a></li>
+        <li>Can We Play?, home page: <a href="https://canweplay.games/">https://canweplay.games/</a></li>
+        <li>Can We Play?, help (sign-in, minimum players): <a href="https://canweplay.games/help">https://canweplay.games/help</a></li>
+        <li>Framadate, about and limitations: <a href="https://framadate.org/abc/en/">https://framadate.org/abc/en/</a></li>
+        <li>Framadate, new date poll form (required closing date): <a href="https://framadate.org/polls/new?type=date&flow=on">https://framadate.org/polls/new?type=date&flow=on</a></li>
+        <li>Pollaris (Framadate software), source code and license: <a href="https://framagit.org/pollaris/pollaris">https://framagit.org/pollaris/pollaris</a></li>
+        <li>When2meet, about (free, ads, no contact data): <a href="https://www.when2meet.com/?About">https://www.when2meet.com/?About</a></li>
+        <li>When2meet, poll form (time ranges): <a href="https://www.when2meet.com/">https://www.when2meet.com/</a></li>
         </ol>
       </article>
       <aside class="toc" aria-label="On this page">
@@ -583,6 +625,10 @@
           <li><a href="#doodle">Doodle</a></li>
           <li><a href="#rallly">Rallly</a></li>
           <li><a href="#a-poll-in-the-group-chat">A poll in the group chat</a></li>
+          <li><a href="#eventmoot">EventMoot</a></li>
+          <li><a href="#can-we-play">Can We Play?</a></li>
+          <li><a href="#framadate">Framadate</a></li>
+          <li><a href="#when2meet">When2meet</a></li>
           <li><a href="#meepletime">MeepleTime</a></li>
           <li><a href="#sources">Sources</a></li>
         </ol>
@@ -599,6 +645,16 @@
         <a class="card" href="/guides/how-to-schedule-a-board-game-night/">
           <h3>How to schedule a board game night</h3>
           <p>Seven steps from "when are you free?" to a night everyone can make.</p>
+          <span class="more">Read the guide</span>
+        </a>
+        <a class="card" href="/guides/meepletime-vs-rallly/">
+          <h3>MeepleTime vs Rallly</h3>
+          <p>A meeting poll and a game night poll, side by side.</p>
+          <span class="more">Read the guide</span>
+        </a>
+        <a class="card" href="/guides/meepletime-vs-eventmoot/">
+          <h3>MeepleTime vs EventMoot</h3>
+          <p>Two game night polls with a game vote, compared honestly.</p>
           <span class="more">Read the guide</span>
         </a>
         <a class="card" href="/guides/how-to-choose-a-board-game-as-a-group/">
